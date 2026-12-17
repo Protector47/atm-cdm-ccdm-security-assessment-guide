@@ -1,0 +1,2680 @@
+{
+  "schema_version": 1,
+  "title": "ATM, CDM and CCDM security assessment control catalog",
+  "controls": [
+    {
+      "id": "PHY-01",
+      "domain": "PHY",
+      "applies_to": [
+        "ATM",
+        "CDM",
+        "CCDM"
+      ],
+      "title": "Fascia and enclosure integrity",
+      "severity": "High",
+      "objective": "Confirm the fascia, top box and enclosure resist unauthorised opening or tampering and show evidence when tampered with.",
+      "verification_steps": [
+        "Inspect fascia panels, hinges, fasteners and seams for gaps, damage, non-standard screws and replaced parts.",
+        "Compare the installed fascia and card-reader area against the vendor build photos for the model.",
+        "Confirm upper cabinet locks are the vendor high-security type and not factory default or shared keys."
+      ],
+      "evidence": [
+        "Photos of each side of the terminal",
+        "Vendor build reference photos",
+        "Lock model and key group record"
+      ],
+      "pass_criteria": "No gaps, damage or foreign parts. Locks are high-security and unique to the estate or region.",
+      "remediation": "Replace damaged panels, fit tamper-evident seals, replace default-key locks and retrain site checks.",
+      "references": [
+        "PCI PTS POI",
+        "Regulator or central bank ATM security directives"
+      ]
+    },
+    {
+      "id": "PHY-02",
+      "domain": "PHY",
+      "applies_to": [
+        "ATM",
+        "CDM",
+        "CCDM"
+      ],
+      "title": "Safe construction rating and condition",
+      "severity": "High",
+      "objective": "Verify the safe or vault body and door match the certified rating the bank specified and are undamaged.",
+      "verification_steps": [
+        "Read the safe plate and compare the model and rating against the procurement record.",
+        "Inspect the safe body, door and bolt work for prior attack damage, repairs or welds.",
+        "Confirm the safe door cannot be opened through the upper cabinet without the required lock authority."
+      ],
+      "evidence": [
+        "Safe plate photo",
+        "Procurement specification",
+        "Inspection notes"
+      ],
+      "pass_criteria": "Safe model and rating match the specification and there is no unrepaired damage.",
+      "remediation": "Replace under-rated or damaged safes and document the rating per site in the asset record.",
+      "references": [
+        "EN 1143-1 (safes)",
+        "Regulator or central bank ATM security directives"
+      ]
+    },
+    {
+      "id": "PHY-03",
+      "domain": "PHY",
+      "applies_to": [
+        "ATM",
+        "CDM",
+        "CCDM"
+      ],
+      "title": "Safe and terminal anchoring",
+      "severity": "High",
+      "objective": "Confirm the safe and terminal are anchored to the floor or wall so they cannot be removed or relocated.",
+      "verification_steps": [
+        "Inspect anchor points and fasteners for presence, type and corrosion or tampering.",
+        "Compare the anchoring method against the bank standard for the install type (lobby, through-the-wall, drive-up).",
+        "Check that anchor bolts are not reachable from outside the secured area."
+      ],
+      "evidence": [
+        "Anchor point photos",
+        "Installation standard",
+        "Install record"
+      ],
+      "pass_criteria": "Anchoring matches the bank standard and anchors are not reachable by the public.",
+      "remediation": "Re-anchor to standard, use anti-removal hardware, and add the check to the installation sign-off.",
+      "references": [
+        "Regulator or central bank ATM security directives"
+      ]
+    },
+    {
+      "id": "PHY-04",
+      "domain": "PHY",
+      "applies_to": [
+        "ATM",
+        "CDM",
+        "CCDM"
+      ],
+      "title": "Seismic, heat, tilt and door sensors",
+      "severity": "High",
+      "objective": "Verify physical attack sensors are installed, enabled, and reach the alarm path.",
+      "verification_steps": [
+        "List installed sensors per the model and confirm each is enabled in terminal and alarm panel configuration.",
+        "With the site's alarm provider, trigger each sensor in a coordinated test window and confirm the alert is received.",
+        "Review sensitivity and tamper-loop settings against the bank standard."
+      ],
+      "evidence": [
+        "Sensor inventory",
+        "Alarm test log with timestamps",
+        "Sensitivity configuration export"
+      ],
+      "pass_criteria": "Every installed sensor raises an alert that reaches the monitoring centre within the agreed time.",
+      "remediation": "Enable missing sensors, fix alarm routing, tune sensitivity and test again.",
+      "references": [
+        "Regulator or central bank ATM security directives",
+        "ISO/IEC 27001"
+      ]
+    },
+    {
+      "id": "PHY-05",
+      "domain": "PHY",
+      "applies_to": [
+        "ATM",
+        "CDM",
+        "CCDM"
+      ],
+      "title": "Upper cabinet and safe boundary",
+      "severity": "High",
+      "objective": "Check that the upper cabinet (PC and peripherals) is separated from the safe interior and that dispensing, deposit and cash-path electronics cannot be driven by anyone with only upper cabinet access.",
+      "verification_steps": [
+        "Review the architecture diagram and inspect which cash-path components are reachable from the upper cabinet.",
+        "Confirm cash-path device control requires authenticated host commands and does not rely on physical access alone (see XFS-03).",
+        "Confirm the safe door lock authority is separate from the upper cabinet key group."
+      ],
+      "evidence": [
+        "Architecture diagram",
+        "Inspection notes",
+        "Key group matrix"
+      ],
+      "pass_criteria": "Upper cabinet access alone does not provide access to cash or an unauthenticated control path to the cash devices.",
+      "remediation": "Separate key groups, enable device authentication, and move to a vendor model with a hardened boundary if needed.",
+      "references": [
+        "Regulator or central bank ATM security directives",
+        "PCI PTS POI"
+      ]
+    },
+    {
+      "id": "PHY-06",
+      "domain": "PHY",
+      "applies_to": [
+        "ATM",
+        "CDM",
+        "CCDM"
+      ],
+      "title": "Key and lock governance",
+      "severity": "High",
+      "objective": "Verify mechanical keys for the upper cabinet, safe and ancillary doors are controlled, logged and unique.",
+      "verification_steps": [
+        "Review the key register for issue, return and loss entries over the last 12 months.",
+        "Confirm keys are not duplicated outside a controlled process and that key groups are not shared across many sites.",
+        "Verify lost-key handling includes lock re-keying within the agreed time."
+      ],
+      "evidence": [
+        "Key register",
+        "Re-keying records",
+        "Interview notes with custodians"
+      ],
+      "pass_criteria": "Key custody is recorded end to end and lost keys trigger re-keying.",
+      "remediation": "Introduce a key register, per-region key groups and re-keying SLAs.",
+      "references": [
+        "ISO/IEC 27001",
+        "Regulator or central bank ATM security directives"
+      ]
+    },
+    {
+      "id": "PHY-07",
+      "domain": "PHY",
+      "applies_to": [
+        "ATM",
+        "CDM",
+        "CCDM"
+      ],
+      "title": "Safe combination and electronic lock code governance",
+      "severity": "High",
+      "objective": "Verify safe lock codes are under dual control, changed on schedule and on staff change, and not stored in the clear.",
+      "verification_steps": [
+        "Review code issue, change and escrow records, including how split knowledge is applied.",
+        "Confirm default or vendor-initial codes were changed at install and that change dates match policy.",
+        "Confirm no code is written on the terminal, in tickets or on shared notes."
+      ],
+      "evidence": [
+        "Code change log",
+        "Dual control procedure",
+        "Interview notes"
+      ],
+      "pass_criteria": "Codes are split between at least two custodians, changed on schedule and on staff exit, and never recorded in plain text.",
+      "remediation": "Enforce dual control, rotate codes, and remove stored copies.",
+      "references": [
+        "PCI PIN Security Requirements",
+        "ISO/IEC 27001"
+      ]
+    },
+    {
+      "id": "PHY-08",
+      "domain": "PHY",
+      "applies_to": [
+        "ATM",
+        "CDM",
+        "CCDM"
+      ],
+      "title": "CCTV coverage and privacy shielding",
+      "severity": "Medium",
+      "objective": "Verify camera coverage supports investigations without recording PIN entry, and that the keypad is shielded from shoulder surfing.",
+      "verification_steps": [
+        "Review the camera field of view and recorded sample frames for keypad, card slot and cash slot coverage.",
+        "Confirm recordings do not capture keypad entry or screen content clearly enough to read a PIN.",
+        "Confirm privacy shields or keypad design limit observation angles, and check retention and access controls on footage."
+      ],
+      "evidence": [
+        "Sample frames with redaction",
+        "Retention policy",
+        "Privacy shield photos"
+      ],
+      "pass_criteria": "Cameras cover the user area and the servicing area, PIN entry is not recorded legibly, and footage retention meets policy.",
+      "remediation": "Reposition cameras, fit shields, and set footage retention and access.",
+      "references": [
+        "PCI PTS POI",
+        "ISO/IEC 27001"
+      ]
+    },
+    {
+      "id": "PHY-09",
+      "domain": "PHY",
+      "applies_to": [
+        "ATM",
+        "CDM",
+        "CCDM"
+      ],
+      "title": "Card reader anti-skimming and anti-shimming protection",
+      "severity": "High",
+      "objective": "Verify the card reader area has the vendor anti-skimming protection and fraud device detection in place and enabled.",
+      "verification_steps": [
+        "Compare the card reader bezel against the vendor reference to spot add-on devices or a mismatched profile.",
+        "Confirm the anti-skimming feature or fraud device inhibitor is installed and enabled in configuration.",
+        "Review the inspection routine for field staff and the escalation path when something unusual is found."
+      ],
+      "evidence": [
+        "Reader bezel photos",
+        "Feature enablement screenshot",
+        "Field inspection checklist"
+      ],
+      "pass_criteria": "Anti-skimming protection is fitted and enabled, and a documented routine inspects the card area.",
+      "remediation": "Fit and enable protection, update field inspection routines, and train staff to report unusual add-ons.",
+      "references": [
+        "PCI PTS POI",
+        "EMVCo specifications"
+      ]
+    },
+    {
+      "id": "PHY-10",
+      "domain": "PHY",
+      "applies_to": [
+        "ATM",
+        "CDM",
+        "CCDM"
+      ],
+      "title": "Card reader shutter and jitter feature configuration",
+      "severity": "Medium",
+      "objective": "Verify shutter and jitter or equivalent card path features are enabled where the model supports them.",
+      "verification_steps": [
+        "Check the card reader model capabilities and compare them against enabled settings.",
+        "Confirm the shutter closes outside of the transaction window as designed, as part of normal function observation.",
+        "Confirm configuration is protected from unauthorised change."
+      ],
+      "evidence": [
+        "Reader model and capability sheet",
+        "Configuration export",
+        "Observation notes"
+      ],
+      "pass_criteria": "Features that the model supports are enabled and locked.",
+      "remediation": "Enable missing features and restrict configuration changes.",
+      "references": [
+        "PCI PTS POI"
+      ]
+    },
+    {
+      "id": "PHY-11",
+      "domain": "PHY",
+      "applies_to": [
+        "ATM",
+        "CDM",
+        "CCDM"
+      ],
+      "title": "EPP tamper seals and inspection",
+      "severity": "High",
+      "objective": "Verify the encrypting PIN pad carries intact tamper-evident seals and that inspection records exist.",
+      "verification_steps": [
+        "Inspect the EPP for seals, labels and enclosure alignment against the vendor reference.",
+        "Check serial numbers and model against the asset inventory and approved PTS listing.",
+        "Review the inspection frequency and records, including actions when a seal is damaged."
+      ],
+      "evidence": [
+        "EPP photos",
+        "Serial number comparison",
+        "Inspection records"
+      ],
+      "pass_criteria": "Seals are intact, serials match the inventory and inspection records are current.",
+      "remediation": "Replace damaged EPPs, treat as key compromise where required (see CRY-11), and tighten inspection.",
+      "references": [
+        "PCI PTS POI",
+        "PCI PIN Security Requirements"
+      ]
+    },
+    {
+      "id": "PHY-12",
+      "domain": "PHY",
+      "applies_to": [
+        "ATM",
+        "CDM",
+        "CCDM"
+      ],
+      "title": "Exposed USB, Ethernet and serial ports",
+      "severity": "High",
+      "objective": "Verify no unused data port inside the upper cabinet can be reached without opening the secured enclosure, and that internal ports are disabled or blocked.",
+      "verification_steps": [
+        "Inventory the ports reachable once the upper cabinet is open and compare against the expected set.",
+        "Confirm unused ports are blocked physically or disabled in firmware and OS (see LOG-15).",
+        "Confirm no network jack is reachable from outside the secured area."
+      ],
+      "evidence": [
+        "Port inventory",
+        "Photos of blocked ports",
+        "BIOS and OS configuration export"
+      ],
+      "pass_criteria": "Unused ports are physically blocked or disabled, and no external port exposes the terminal network.",
+      "remediation": "Fit port blockers, disable ports in firmware and apply device control policy.",
+      "references": [
+        "PCI PTS POI",
+        "CIS Benchmarks"
+      ]
+    },
+    {
+      "id": "PHY-13",
+      "domain": "PHY",
+      "applies_to": [
+        "ATM",
+        "CDM",
+        "CCDM"
+      ],
+      "title": "Cable and conduit protection",
+      "severity": "Medium",
+      "objective": "Verify network, power and sensor cabling is protected from interception or interference.",
+      "verification_steps": [
+        "Inspect cable runs between the terminal, wall and network equipment for exposed segments.",
+        "Confirm any through-the-wall install uses protected conduit and tamper-detecting back access.",
+        "Confirm network switches serving the terminal are in a locked space."
+      ],
+      "evidence": [
+        "Cable run photos",
+        "Install drawings",
+        "Comms cabinet lock record"
+      ],
+      "pass_criteria": "Cabling is not exposed to the public side and comms cabinets are locked.",
+      "remediation": "Add conduit, relocate switches and secure comms cabinets.",
+      "references": [
+        "Regulator or central bank ATM security directives"
+      ]
+    },
+    {
+      "id": "PHY-14",
+      "domain": "PHY",
+      "applies_to": [
+        "ATM",
+        "CDM",
+        "CCDM"
+      ],
+      "title": "Anti-attack protections for cash and site",
+      "severity": "Medium",
+      "objective": "Verify the site and terminal include protections appropriate to the location risk, such as gas or explosive attack detection, cash staining where deployed, lighting and anti-ram measures.",
+      "verification_steps": [
+        "Review the site risk assessment and compare it with installed protections.",
+        "Confirm optional protections are enabled and operational (staining, gas sensors) and that spare consumables are managed.",
+        "Confirm lighting, mounting position and bollards match the site standard."
+      ],
+      "evidence": [
+        "Site risk assessment",
+        "Protection inventory",
+        "Site photos"
+      ],
+      "pass_criteria": "Installed protections match the risk rating of the site and are working.",
+      "remediation": "Add or repair protections for high-risk sites and revisit the site risk rating yearly.",
+      "references": [
+        "Regulator or central bank ATM security directives"
+      ]
+    },
+    {
+      "id": "LOG-01",
+      "domain": "LOG",
+      "applies_to": [
+        "ATM",
+        "CDM",
+        "CCDM"
+      ],
+      "title": "BIOS or UEFI administrator password and lockdown",
+      "severity": "High",
+      "objective": "Verify firmware settings are locked behind a unique administrator password and cannot be altered at the terminal.",
+      "verification_steps": [
+        "Confirm a firmware administrator password is set and unique per terminal group, per the bank standard.",
+        "Review which firmware menus are accessible without the password.",
+        "Review how the password is stored, rotated and shared with vendor engineers."
+      ],
+      "evidence": [
+        "Firmware settings export or screenshots",
+        "Password governance record"
+      ],
+      "pass_criteria": "A non-default, access-controlled firmware password is set and firmware settings are protected.",
+      "remediation": "Set unique passwords, store them in a vault and rotate on staff change.",
+      "references": [
+        "CIS Benchmarks",
+        "NIST SP 800-53"
+      ]
+    },
+    {
+      "id": "LOG-02",
+      "domain": "LOG",
+      "applies_to": [
+        "ATM",
+        "CDM",
+        "CCDM"
+      ],
+      "title": "Secure Boot",
+      "severity": "High",
+      "objective": "Verify Secure Boot is enabled with trusted keys so only signed boot components run.",
+      "verification_steps": [
+        "Check firmware and OS reporting for Secure Boot state.",
+        "Review enrolled keys and the revocation list update process.",
+        "Confirm the Secure Boot setting cannot be changed without the firmware password."
+      ],
+      "evidence": [
+        "System information export",
+        "Key database listing"
+      ],
+      "pass_criteria": "Secure Boot is on, keys are the expected ones and settings are locked.",
+      "remediation": "Enable Secure Boot, update the revocation list, and use a supported OS image.",
+      "references": [
+        "CIS Benchmarks",
+        "NIST SP 800-53"
+      ]
+    },
+    {
+      "id": "LOG-03",
+      "domain": "LOG",
+      "applies_to": [
+        "ATM",
+        "CDM",
+        "CCDM"
+      ],
+      "title": "Boot order lockdown",
+      "severity": "High",
+      "objective": "Verify the terminal can only boot from the internal system drive.",
+      "verification_steps": [
+        "Review boot configuration for removable media, network boot and legacy boot entries.",
+        "Confirm external boot options are disabled and password protected.",
+        "Confirm the firmware boot menu is not reachable without the password."
+      ],
+      "evidence": [
+        "Firmware boot settings export"
+      ],
+      "pass_criteria": "Only the internal drive is a boot target and options are locked.",
+      "remediation": "Disable removable and network boot and password-protect firmware.",
+      "references": [
+        "CIS Benchmarks"
+      ]
+    },
+    {
+      "id": "LOG-04",
+      "domain": "LOG",
+      "applies_to": [
+        "ATM",
+        "CDM",
+        "CCDM"
+      ],
+      "title": "Full-disk encryption with hardware key protection",
+      "severity": "High",
+      "objective": "Verify the system drive is encrypted so offline access to the disk does not expose configuration, credentials or logs.",
+      "verification_steps": [
+        "Check encryption status of all volumes with the OS tool (for example manage-bde on Windows or cryptsetup status on Linux).",
+        "Confirm keys are protected by a TPM or equivalent and that recovery keys are held outside the terminal.",
+        "Review recovery key access governance."
+      ],
+      "evidence": [
+        "Encryption status output",
+        "Recovery key custody record"
+      ],
+      "pass_criteria": "All volumes with sensitive data are encrypted with hardware-protected keys and recovery keys are controlled.",
+      "remediation": "Enable encryption, back up recovery keys into escrow and restrict access.",
+      "references": [
+        "PCI DSS v4.0",
+        "NIST SP 800-53"
+      ]
+    },
+    {
+      "id": "LOG-05",
+      "domain": "LOG",
+      "applies_to": [
+        "ATM",
+        "CDM",
+        "CCDM"
+      ],
+      "title": "Supported operating system and lifecycle",
+      "severity": "Critical",
+      "objective": "Verify the operating system is under vendor support, or a funded and approved compensating plan exists.",
+      "verification_steps": [
+        "Record OS edition, build and support end date for each terminal image.",
+        "Confirm Windows IoT or LTSC editions, or a maintained Linux distribution, are used rather than consumer editions.",
+        "For any unsupported image, check the risk exception and compensating controls (see GOV-07)."
+      ],
+      "evidence": [
+        "OS inventory",
+        "Vendor lifecycle statement",
+        "Risk exception record"
+      ],
+      "pass_criteria": "All terminals run a supported OS, or have a time-bound risk-accepted migration plan with compensating controls.",
+      "remediation": "Migrate to supported images and complete the migration plan by the committed date.",
+      "references": [
+        "PCI DSS v4.0",
+        "Regulator or central bank ATM security directives"
+      ]
+    },
+    {
+      "id": "LOG-06",
+      "domain": "LOG",
+      "applies_to": [
+        "ATM",
+        "CDM",
+        "CCDM"
+      ],
+      "title": "Patch management and testing",
+      "severity": "High",
+      "objective": "Verify security patches reach terminals within the agreed timelines after testing.",
+      "verification_steps": [
+        "Compare the installed patch level of a sample to the current monthly baseline.",
+        "Review the test and rollout process, including a canary group and rollback.",
+        "Review how out-of-band critical patches are handled."
+      ],
+      "evidence": [
+        "Patch compliance report",
+        "Change tickets",
+        "Rollout plan"
+      ],
+      "pass_criteria": "Terminals are within the agreed patch window and the process includes testing and rollback.",
+      "remediation": "Define patch SLAs, automate rollout, and report compliance by region.",
+      "references": [
+        "PCI DSS v4.0",
+        "CIS Benchmarks"
+      ]
+    },
+    {
+      "id": "LOG-07",
+      "domain": "LOG",
+      "applies_to": [
+        "ATM",
+        "CDM",
+        "CCDM"
+      ],
+      "title": "Kiosk shell lockdown",
+      "severity": "High",
+      "objective": "Verify the terminal boots into the ATM application only and users cannot reach the desktop or other shell features.",
+      "verification_steps": [
+        "Review the shell replacement, policy and Group Policy or equivalent settings applied to the kiosk account.",
+        "Confirm taskbar, start menu, task manager, run dialogs and system tray are disabled for the kiosk user.",
+        "Confirm the application restarts automatically and securely after a crash."
+      ],
+      "evidence": [
+        "Policy export",
+        "Shell configuration",
+        "Crash-recovery test notes"
+      ],
+      "pass_criteria": "Only the ATM application runs under the kiosk account, and restarting never leaves a desktop exposed.",
+      "remediation": "Apply kiosk shell policy and test crash and watchdog behaviour.",
+      "references": [
+        "CIS Benchmarks",
+        "NIST SP 800-53"
+      ]
+    },
+    {
+      "id": "LOG-08",
+      "domain": "LOG",
+      "applies_to": [
+        "ATM",
+        "CDM",
+        "CCDM"
+      ],
+      "title": "Kiosk escape path verification: keyboard and touchscreen",
+      "severity": "High",
+      "objective": "Verify, in a lab or an authorised window, that known categories of input-based escape paths are blocked.",
+      "verification_steps": [
+        "Using the bank's kiosk escape test list, confirm hotkey combinations, sticky key prompts and special keys do nothing outside the application.",
+        "Confirm long-press, multi-touch and edge-swipe gestures do not expose OS features.",
+        "Record the test list used, the terminal image version and results per item."
+      ],
+      "evidence": [
+        "Escape test list with results",
+        "Image version",
+        "Screen recordings from the lab terminal"
+      ],
+      "pass_criteria": "Every item on the escape test list is blocked on the production image.",
+      "remediation": "Add policy to disable offending features, rebuild the image and retest the full list.",
+      "references": [
+        "CIS Benchmarks"
+      ]
+    },
+    {
+      "id": "LOG-09",
+      "domain": "LOG",
+      "applies_to": [
+        "ATM",
+        "CDM",
+        "CCDM"
+      ],
+      "title": "Kiosk escape path verification: dialogs, links and accessibility",
+      "severity": "High",
+      "objective": "Verify file, print, help and link dialogs and accessibility tools cannot be used to reach the OS from the application.",
+      "verification_steps": [
+        "Review the application for features that open common dialogs or browser components, and confirm they are removed or restricted.",
+        "Confirm accessibility tools such as on-screen keyboard, narrator or magnifier are either disabled or hardened if required for compliance.",
+        "Confirm printing and receipt functions cannot be redirected to other destinations."
+      ],
+      "evidence": [
+        "Application feature review",
+        "Accessibility configuration",
+        "Lab test results"
+      ],
+      "pass_criteria": "Dialog and accessibility features do not provide a path to the OS shell or file system.",
+      "remediation": "Remove or sandbox features and retest after each application release.",
+      "references": [
+        "CIS Benchmarks"
+      ]
+    },
+    {
+      "id": "LOG-10",
+      "domain": "LOG",
+      "applies_to": [
+        "ATM",
+        "CDM",
+        "CCDM"
+      ],
+      "title": "Application allowlisting",
+      "severity": "High",
+      "objective": "Verify only approved executables, scripts and drivers can run on the terminal.",
+      "verification_steps": [
+        "Review the AppLocker, WDAC or equivalent policy mode (enforce rather than audit) and rule scope.",
+        "Confirm rules are based on publisher or hash and do not allow user-writable paths.",
+        "Confirm the process to update rules for new software releases."
+      ],
+      "evidence": [
+        "Policy export",
+        "Rule listing",
+        "Release procedure"
+      ],
+      "pass_criteria": "Enforcement mode is on and rules do not allow user-writable locations.",
+      "remediation": "Move to enforce mode, tighten rules and test release updates.",
+      "references": [
+        "NIST SP 800-53",
+        "CIS Benchmarks"
+      ]
+    },
+    {
+      "id": "LOG-11",
+      "domain": "LOG",
+      "applies_to": [
+        "ATM",
+        "CDM",
+        "CCDM"
+      ],
+      "title": "File integrity monitoring",
+      "severity": "Medium",
+      "objective": "Verify changes to application, XFS and configuration files are detected and alerted.",
+      "verification_steps": [
+        "Review FIM scope: application directories, XFS service providers, configuration and registry keys.",
+        "Review alert routing and examples of recent alerts.",
+        "Confirm FIM baselines are updated through change control."
+      ],
+      "evidence": [
+        "FIM scope listing",
+        "Alert samples",
+        "Baseline update procedure"
+      ],
+      "pass_criteria": "FIM covers critical paths, alerts reach the SOC and baselines are controlled.",
+      "remediation": "Extend scope, route alerts and tie baselines to release process.",
+      "references": [
+        "PCI DSS v4.0"
+      ]
+    },
+    {
+      "id": "LOG-12",
+      "domain": "LOG",
+      "applies_to": [
+        "ATM",
+        "CDM",
+        "CCDM"
+      ],
+      "title": "Least privilege accounts and services",
+      "severity": "High",
+      "objective": "Verify the application and services run under least-privilege accounts and that interactive accounts are limited.",
+      "verification_steps": [
+        "List local users and groups, and the account each service and scheduled task runs as.",
+        "Confirm no standing interactive administrator exists for the kiosk or service accounts.",
+        "Review how the vendor and bank administration accounts are named, protected and logged."
+      ],
+      "evidence": [
+        "Account listing",
+        "Service account mapping",
+        "Group membership export"
+      ],
+      "pass_criteria": "Service accounts are least-privilege, kiosk accounts have no admin rights, and admin access is named and logged.",
+      "remediation": "Remove excess rights, use named accounts and enforce MFA on the administration path.",
+      "references": [
+        "NIST SP 800-53",
+        "CIS Benchmarks"
+      ]
+    },
+    {
+      "id": "LOG-13",
+      "domain": "LOG",
+      "applies_to": [
+        "ATM",
+        "CDM",
+        "CCDM"
+      ],
+      "title": "Local administrator credential uniqueness",
+      "severity": "High",
+      "objective": "Verify local administrator passwords are unique per terminal and rotated, for example with LAPS or a vault.",
+      "verification_steps": [
+        "Review the credential management mechanism and rotation interval.",
+        "Confirm password length and complexity meet the bank standard and that the vendor default is removed.",
+        "Confirm retrieval of the password is access-controlled and logged."
+      ],
+      "evidence": [
+        "LAPS or vault configuration",
+        "Rotation logs",
+        "Access logs"
+      ],
+      "pass_criteria": "Each terminal has a unique, rotated administrator credential, retrieved only through a logged process.",
+      "remediation": "Deploy a credential manager and retire shared passwords.",
+      "references": [
+        "NIST SP 800-53",
+        "CIS Benchmarks"
+      ]
+    },
+    {
+      "id": "LOG-14",
+      "domain": "LOG",
+      "applies_to": [
+        "ATM",
+        "CDM",
+        "CCDM"
+      ],
+      "title": "Auto-logon credential protection",
+      "severity": "High",
+      "objective": "Verify auto-logon credentials, if used for the kiosk account, are stored securely and carry minimal rights.",
+      "verification_steps": [
+        "Check whether auto-logon is configured and where the credential is stored.",
+        "Confirm the account has no administrative or network rights, and that the credential is not reused elsewhere.",
+        "Review the credential rotation process."
+      ],
+      "evidence": [
+        "Auto-logon configuration review",
+        "Account rights listing"
+      ],
+      "pass_criteria": "Auto-logon uses a unique low-privilege account and the secret is not exposed in plain text to non-admin users.",
+      "remediation": "Switch to protected storage, reduce rights and rotate the credential.",
+      "references": [
+        "CIS Benchmarks"
+      ]
+    },
+    {
+      "id": "LOG-15",
+      "domain": "LOG",
+      "applies_to": [
+        "ATM",
+        "CDM",
+        "CCDM"
+      ],
+      "title": "USB and DMA port restrictions",
+      "severity": "High",
+      "objective": "Verify removable storage and DMA-capable interfaces are restricted by policy and firmware.",
+      "verification_steps": [
+        "Review device control policy for USB storage, HID and other classes.",
+        "Confirm kernel DMA protection or equivalent firmware setting is enabled where the hardware supports it.",
+        "Confirm blocked-device events are logged and forwarded."
+      ],
+      "evidence": [
+        "Device control policy",
+        "Firmware settings",
+        "Sample event logs"
+      ],
+      "pass_criteria": "Unauthorised device classes are blocked and attempts are logged.",
+      "remediation": "Apply device control, enable DMA protection and forward events.",
+      "references": [
+        "CIS Benchmarks",
+        "NIST SP 800-53"
+      ]
+    },
+    {
+      "id": "LOG-16",
+      "domain": "LOG",
+      "applies_to": [
+        "ATM",
+        "CDM",
+        "CCDM"
+      ],
+      "title": "Unnecessary services and host firewall",
+      "severity": "Medium",
+      "objective": "Verify unused services, remote desktop, file sharing and wireless are disabled and a host firewall enforces a minimum set of flows.",
+      "verification_steps": [
+        "List listening ports and running services and compare against the approved baseline.",
+        "Review host firewall rules for inbound and outbound flows.",
+        "Confirm wireless and Bluetooth radios are disabled."
+      ],
+      "evidence": [
+        "Port and service listing",
+        "Firewall export",
+        "Radio settings"
+      ],
+      "pass_criteria": "Only baseline services and flows are present, and radios are off.",
+      "remediation": "Remove services, tighten rules and disable radios.",
+      "references": [
+        "CIS Benchmarks"
+      ]
+    },
+    {
+      "id": "LOG-17",
+      "domain": "LOG",
+      "applies_to": [
+        "ATM",
+        "CDM",
+        "CCDM"
+      ],
+      "title": "Endpoint protection compatible with the terminal",
+      "severity": "Medium",
+      "objective": "Verify there is endpoint protection appropriate for kiosk systems and that it is managed and monitored.",
+      "verification_steps": [
+        "Review the protection approach (allowlisting, EDR or anti-malware) and its management console reporting.",
+        "Confirm signatures or detection content update through an approved channel.",
+        "Confirm the product has been tested for performance and compatibility with the ATM application."
+      ],
+      "evidence": [
+        "Agent inventory",
+        "Console report",
+        "Compatibility test record"
+      ],
+      "pass_criteria": "Protection is deployed on all terminals and reporting health is monitored.",
+      "remediation": "Deploy, tune and monitor protection, and document exceptions.",
+      "references": [
+        "PCI DSS v4.0"
+      ]
+    },
+    {
+      "id": "XFS-01",
+      "domain": "XFS",
+      "applies_to": [
+        "ATM",
+        "CDM",
+        "CCDM"
+      ],
+      "title": "XFS service provider integrity",
+      "severity": "High",
+      "objective": "Verify XFS service providers and the XFS manager are vendor-signed, from approved versions and protected from replacement.",
+      "verification_steps": [
+        "Compare file hashes and signatures of service provider binaries against the vendor release.",
+        "Confirm directory permissions only allow administrators to modify them.",
+        "Confirm FIM and allowlisting cover these files (see LOG-10 and LOG-11)."
+      ],
+      "evidence": [
+        "Hash and signature report",
+        "Permissions listing",
+        "Vendor release notes"
+      ],
+      "pass_criteria": "Binaries are signed, match approved versions and are protected from modification.",
+      "remediation": "Redeploy approved versions and tighten permissions.",
+      "references": [
+        "CEN/XFS (CWA 16926)"
+      ]
+    },
+    {
+      "id": "XFS-02",
+      "domain": "XFS",
+      "applies_to": [
+        "ATM",
+        "CDM",
+        "CCDM"
+      ],
+      "title": "XFS configuration protection",
+      "severity": "High",
+      "objective": "Verify XFS logical service configuration (registry or files) is protected against unauthorised change.",
+      "verification_steps": [
+        "Review who can write to the XFS configuration store.",
+        "Compare logical service mappings with the approved baseline.",
+        "Confirm changes raise events and appear in change records."
+      ],
+      "evidence": [
+        "Permissions export",
+        "Baseline comparison",
+        "Event samples"
+      ],
+      "pass_criteria": "Only administrators can change configuration and the mappings match baseline.",
+      "remediation": "Lock permissions and monitor for change.",
+      "references": [
+        "CEN/XFS (CWA 16926)"
+      ]
+    },
+    {
+      "id": "XFS-03",
+      "domain": "XFS",
+      "applies_to": [
+        "ATM"
+      ],
+      "title": "Authenticated link between host PC and dispenser",
+      "severity": "Critical",
+      "objective": "Verify the dispenser only executes sensitive commands from a host PC that has been authenticated to it, so that swapping the PC or attaching a rogue controller does not produce cash.",
+      "verification_steps": [
+        "Confirm the dispenser model supports host authentication or encrypted command channel and that the feature is enabled, per vendor documentation.",
+        "Review how the pairing secrets or certificates are provisioned, stored and rotated.",
+        "In a lab, confirm a freshly imaged host without valid pairing is refused, as part of the vendor acceptance test."
+      ],
+      "evidence": [
+        "Vendor feature documentation",
+        "Configuration export",
+        "Lab acceptance result"
+      ],
+      "pass_criteria": "The dispenser requires an authenticated host and refuses an unpaired controller.",
+      "remediation": "Enable the vendor authentication feature, upgrade firmware, and rotate pairing material.",
+      "references": [
+        "CEN/XFS (CWA 16926)",
+        "PCI PTS POI"
+      ]
+    },
+    {
+      "id": "XFS-04",
+      "domain": "XFS",
+      "applies_to": [
+        "ATM",
+        "CDM",
+        "CCDM"
+      ],
+      "title": "Authenticated links for other peripherals",
+      "severity": "High",
+      "objective": "Verify other peripherals (card reader, EPP, cheque or note acceptor, printers) are connected through authenticated or physically protected paths and that unauthenticated serial or USB links sit inside protected enclosures.",
+      "verification_steps": [
+        "List each peripheral link and its transport (USB, serial, internal bus).",
+        "For each, record whether the device or channel provides authentication or encryption.",
+        "For unauthenticated links, confirm they lie inside a locked enclosure and are covered by tamper detection."
+      ],
+      "evidence": [
+        "Peripheral link inventory",
+        "Vendor documentation",
+        "Photos"
+      ],
+      "pass_criteria": "Each link is either authenticated or physically protected with documented risk acceptance.",
+      "remediation": "Enable authentication where available and plan upgrades for legacy peripherals.",
+      "references": [
+        "CEN/XFS (CWA 16926)",
+        "PCI PTS POI"
+      ]
+    },
+    {
+      "id": "XFS-05",
+      "domain": "XFS",
+      "applies_to": [
+        "ATM"
+      ],
+      "title": "Dispenser logical command controls",
+      "severity": "Critical",
+      "objective": "Verify dispense commands are only possible as part of a host-authorised transaction and that limits are enforced at the host.",
+      "verification_steps": [
+        "Review the application and host design to confirm dispense follows a host approval message.",
+        "Confirm per-transaction, per-card and per-day limits are enforced at the host and not only at the terminal.",
+        "Confirm maintenance and test dispense functions are not available in production mode without supervisor authentication and logging."
+      ],
+      "evidence": [
+        "Design documentation",
+        "Host limit configuration",
+        "Maintenance mode procedure"
+      ],
+      "pass_criteria": "No dispense path exists without host authorisation, and test functions require strong authentication and are logged.",
+      "remediation": "Disable test functions in production, enforce host limits and add alerts.",
+      "references": [
+        "CEN/XFS (CWA 16926)",
+        "Regulator or central bank ATM security directives"
+      ]
+    },
+    {
+      "id": "XFS-06",
+      "domain": "XFS",
+      "applies_to": [
+        "ATM"
+      ],
+      "title": "Cassette and denomination configuration governance",
+      "severity": "High",
+      "objective": "Verify changes to cassette contents, denominations and counters require authorised users and generate audit events.",
+      "verification_steps": [
+        "Review the roles that can change cassette configuration and counters.",
+        "Confirm each change records user, time and before and after values.",
+        "Compare counters to physical replenishment records for a sample."
+      ],
+      "evidence": [
+        "Role matrix",
+        "Audit log sample",
+        "Replenishment reconciliation"
+      ],
+      "pass_criteria": "Changes are role-restricted, logged and reconcile to replenishment records.",
+      "remediation": "Restrict roles, enable logging and reconcile every replenishment.",
+      "references": [
+        "Regulator or central bank ATM security directives"
+      ]
+    },
+    {
+      "id": "XFS-07",
+      "domain": "XFS",
+      "applies_to": [
+        "ATM"
+      ],
+      "title": "Counterfeit detection and reject or retract accounting",
+      "severity": "Medium",
+      "objective": "Verify rejected, retracted and purged notes are accounted for and that counterfeit detection settings match the bank standard.",
+      "verification_steps": [
+        "Review how reject and retract bins are counted, recorded and reconciled to journal events.",
+        "Confirm note validation settings are at the vendor or central bank recommended level.",
+        "Confirm unexpected reject or retract volumes produce alerts."
+      ],
+      "evidence": [
+        "Bin reconciliation records",
+        "Validation configuration",
+        "Alert samples"
+      ],
+      "pass_criteria": "Reject and retract amounts reconcile and the validation settings meet the standard.",
+      "remediation": "Fix reconciliation process and settings, and alert on anomalies.",
+      "references": [
+        "Regulator or central bank ATM security directives"
+      ]
+    },
+    {
+      "id": "XFS-08",
+      "domain": "XFS",
+      "applies_to": [
+        "ATM",
+        "CDM",
+        "CCDM"
+      ],
+      "title": "Receipt and journal printing data minimisation",
+      "severity": "Medium",
+      "objective": "Verify receipts and printed journals mask PAN and exclude sensitive authentication data.",
+      "verification_steps": [
+        "Review a sample of receipts and print templates for PAN masking and for any other sensitive data.",
+        "Confirm the printed journal, if used, is stored and destroyed securely.",
+        "Confirm the receipt cannot print PIN-related or track data under any error path."
+      ],
+      "evidence": [
+        "Sample receipts (masked)",
+        "Template review"
+      ],
+      "pass_criteria": "At most the first six and last four digits (or fewer) of PAN appear and no sensitive authentication data prints.",
+      "remediation": "Update templates and train staff on journal handling.",
+      "references": [
+        "PCI DSS v4.0"
+      ]
+    },
+    {
+      "id": "XFS-09",
+      "domain": "XFS",
+      "applies_to": [
+        "ATM",
+        "CDM",
+        "CCDM"
+      ],
+      "title": "Peripheral firmware signing and update controls",
+      "severity": "High",
+      "objective": "Verify peripheral firmware updates are signed by the vendor, distributed through a controlled channel and logged.",
+      "verification_steps": [
+        "Review the update process for the dispenser, card reader, EPP and acceptors.",
+        "Confirm unsigned or downgraded firmware is rejected, per vendor documentation.",
+        "Confirm firmware versions are inventoried and compared against the approved list."
+      ],
+      "evidence": [
+        "Firmware inventory",
+        "Update procedure",
+        "Change tickets"
+      ],
+      "pass_criteria": "Only signed, approved firmware can be loaded and versions are tracked.",
+      "remediation": "Enforce signature checks, block downgrades and inventory all versions.",
+      "references": [
+        "PCI PTS POI",
+        "CEN/XFS (CWA 16926)"
+      ]
+    },
+    {
+      "id": "XFS-10",
+      "domain": "XFS",
+      "applies_to": [
+        "ATM",
+        "CDM",
+        "CCDM"
+      ],
+      "title": "XFS trace and diagnostic log content",
+      "severity": "High",
+      "objective": "Verify XFS traces and device diagnostic logs do not contain sensitive data and are not left at high verbosity.",
+      "verification_steps": [
+        "Review the configured trace level and storage location.",
+        "Search a sample of trace files in the lab for PAN, PIN-related data and key material (see CRY-08 and CRY-09).",
+        "Confirm trace files are rotated, access-controlled and removed after use."
+      ],
+      "evidence": [
+        "Trace configuration",
+        "Redacted search results",
+        "Retention setting"
+      ],
+      "pass_criteria": "No sensitive data appears in traces and verbose tracing is off in production.",
+      "remediation": "Reduce verbosity, scrub logs and restrict access.",
+      "references": [
+        "PCI DSS v4.0",
+        "CEN/XFS (CWA 16926)"
+      ]
+    },
+    {
+      "id": "XFS-11",
+      "domain": "XFS",
+      "applies_to": [
+        "ATM",
+        "CDM",
+        "CCDM"
+      ],
+      "title": "Unused device and service provider removal",
+      "severity": "Low",
+      "objective": "Verify service providers and drivers for devices not fitted to the terminal are removed.",
+      "verification_steps": [
+        "Compare installed service providers with the device list for the terminal model.",
+        "Remove or disable providers for absent or unsupported devices.",
+        "Confirm no unnecessary vendor diagnostic tools remain on production images."
+      ],
+      "evidence": [
+        "Installed provider list",
+        "Model device list"
+      ],
+      "pass_criteria": "Only needed providers and tools are installed.",
+      "remediation": "Build lean images and remove diagnostic tools before release.",
+      "references": [
+        "CIS Benchmarks"
+      ]
+    },
+    {
+      "id": "CRY-01",
+      "domain": "CRY",
+      "applies_to": [
+        "ATM",
+        "CDM",
+        "CCDM"
+      ],
+      "title": "PCI PTS approved EPP",
+      "severity": "Critical",
+      "objective": "Verify the EPP model and firmware are listed as approved by PCI SSC and the approval is current for the planned service life.",
+      "verification_steps": [
+        "Read model, hardware and firmware identifiers from the EPP and match them with the PCI SSC approved devices listing.",
+        "Check the approval expiry date against the planned retirement date.",
+        "Confirm the EPP is set to the approved mode of operation."
+      ],
+      "evidence": [
+        "Approval listing reference",
+        "Device identifiers",
+        "Expiry analysis"
+      ],
+      "pass_criteria": "The EPP is currently approved and runs approved firmware in an approved mode.",
+      "remediation": "Plan replacement before expiry and bring firmware to approved versions.",
+      "references": [
+        "PCI PTS POI",
+        "PCI PIN Security Requirements"
+      ]
+    },
+    {
+      "id": "CRY-02",
+      "domain": "CRY",
+      "applies_to": [
+        "ATM",
+        "CDM",
+        "CCDM"
+      ],
+      "title": "EPP configuration and open protocols",
+      "severity": "High",
+      "objective": "Verify the EPP is configured with unneeded functions disabled and only approved PIN and key management functions.",
+      "verification_steps": [
+        "Review EPP configuration for exposed functions, such as clear PIN output paths or unneeded key types.",
+        "Confirm the EPP security policy file or equivalent is the vendor approved version.",
+        "Confirm firmware and configuration updates are authenticated."
+      ],
+      "evidence": [
+        "Configuration export",
+        "Vendor security policy document"
+      ],
+      "pass_criteria": "Only approved functions are enabled and configuration is authenticated.",
+      "remediation": "Update configuration, apply vendor security policy, and retest.",
+      "references": [
+        "PCI PTS POI"
+      ]
+    },
+    {
+      "id": "CRY-03",
+      "domain": "CRY",
+      "applies_to": [
+        "ATM",
+        "CDM",
+        "CCDM"
+      ],
+      "title": "Key hierarchy and lifecycle documentation",
+      "severity": "High",
+      "objective": "Verify a documented hierarchy of terminal master keys, PIN keys and MAC keys exists with generation, distribution, storage, rotation and destruction controls.",
+      "verification_steps": [
+        "Review key management documentation for TMK, TPK, TAK and any data keys.",
+        "Confirm each key has a defined owner, purpose, rotation period and unique value per terminal.",
+        "Check that test and production keys are separate."
+      ],
+      "evidence": [
+        "Key management policy",
+        "Key inventory",
+        "Rotation records"
+      ],
+      "pass_criteria": "All keys are documented, unique per terminal and rotated as the policy requires.",
+      "remediation": "Write the key policy, fix reuse and enforce rotation.",
+      "references": [
+        "PCI PIN Security Requirements",
+        "NIST SP 800-57",
+        "ANSI X9.24"
+      ]
+    },
+    {
+      "id": "CRY-04",
+      "domain": "CRY",
+      "applies_to": [
+        "ATM",
+        "CDM",
+        "CCDM"
+      ],
+      "title": "Key loading method",
+      "severity": "Critical",
+      "objective": "Verify keys enter the terminal by Remote Key Loading using asymmetric techniques, or by dual-control, split-knowledge manual loading.",
+      "verification_steps": [
+        "Review the key loading procedure and whether keys travel only in approved forms.",
+        "For manual loading, verify dual control, split knowledge and observed logging.",
+        "For RKL, review certificate chains, the key loading host controls and the trust anchor management."
+      ],
+      "evidence": [
+        "Procedure documents",
+        "Key ceremony logs",
+        "RKL host configuration"
+      ],
+      "pass_criteria": "No clear key is handled by a single person and RKL trust anchors are controlled.",
+      "remediation": "Replace single-person loading with dual control or migrate to RKL.",
+      "references": [
+        "PCI PIN Security Requirements",
+        "ANSI X9.24"
+      ]
+    },
+    {
+      "id": "CRY-05",
+      "domain": "CRY",
+      "applies_to": [
+        "ATM",
+        "CDM",
+        "CCDM"
+      ],
+      "title": "Key block usage",
+      "severity": "High",
+      "objective": "Verify keys are bound with their usage attributes by an approved key block format such as TR-31, rather than variants alone.",
+      "verification_steps": [
+        "Review the key exchange format across the HSM, key loading host and EPP.",
+        "Confirm key usage, mode and exportability attributes are enforced.",
+        "Document any use of legacy variants with a risk acceptance and migration plan."
+      ],
+      "evidence": [
+        "Format documentation",
+        "HSM and EPP configuration",
+        "Exception register"
+      ],
+      "pass_criteria": "Key blocks with enforced usage attributes are used, or legacy exceptions have a dated migration plan.",
+      "remediation": "Migrate to key blocks and retire legacy variants.",
+      "references": [
+        "PCI PIN Security Requirements",
+        "ANSI X9.143"
+      ]
+    },
+    {
+      "id": "CRY-06",
+      "domain": "CRY",
+      "applies_to": [
+        "ATM",
+        "CDM",
+        "CCDM"
+      ],
+      "title": "Key check value handling",
+      "severity": "Medium",
+      "objective": "Verify key check values are used to confirm keys without exposing key material and that they are handled to the required length.",
+      "verification_steps": [
+        "Review how KCVs are generated and compared during loading and audit.",
+        "Confirm KCV length and algorithm follow the bank standard.",
+        "Confirm KCV records are not stored together with key components."
+      ],
+      "evidence": [
+        "Ceremony logs with KCVs",
+        "Standard document"
+      ],
+      "pass_criteria": "KCVs are used for verification and stored separately from components.",
+      "remediation": "Update ceremony forms and storage practice.",
+      "references": [
+        "ANSI X9.24",
+        "PCI PIN Security Requirements"
+      ]
+    },
+    {
+      "id": "CRY-07",
+      "domain": "CRY",
+      "applies_to": [
+        "ATM",
+        "CDM",
+        "CCDM"
+      ],
+      "title": "PIN block format",
+      "severity": "High",
+      "objective": "Verify PIN blocks use an approved ISO 9564 format and that unsafe formats are not accepted anywhere in the path.",
+      "verification_steps": [
+        "Review the configured PIN block format at the EPP, the switch and the HSM.",
+        "Confirm ISO format 0, 1, 3 or 4 is used as per the bank policy and that format changes are controlled.",
+        "Confirm the host rejects PIN blocks in unexpected formats."
+      ],
+      "evidence": [
+        "EPP and HSM configuration",
+        "Switch configuration"
+      ],
+      "pass_criteria": "Approved format is used end to end and the host rejects others.",
+      "remediation": "Align formats and block unsupported ones at the host.",
+      "references": [
+        "ISO 9564",
+        "PCI PIN Security Requirements"
+      ]
+    },
+    {
+      "id": "CRY-08",
+      "domain": "CRY",
+      "applies_to": [
+        "ATM",
+        "CDM",
+        "CCDM"
+      ],
+      "title": "No clear-text PIN outside the EPP",
+      "severity": "Critical",
+      "objective": "Verify the PC, application, logs and network never see a clear-text PIN.",
+      "verification_steps": [
+        "Review the architecture to confirm PIN entry and encryption occur inside the EPP.",
+        "In a lab with test cards, search application memory dumps, logs, traces and captured traffic for PIN-related data, and confirm none is found.",
+        "Review how accessibility features that involve PIN entry route data."
+      ],
+      "evidence": [
+        "Architecture review",
+        "Lab search results",
+        "Accessibility design note"
+      ],
+      "pass_criteria": "No clear-text PIN exists outside the EPP at any point.",
+      "remediation": "Remove offending code paths, purge logs and notify per incident procedure if production data was exposed.",
+      "references": [
+        "PCI PTS POI",
+        "PCI PIN Security Requirements"
+      ]
+    },
+    {
+      "id": "CRY-09",
+      "domain": "CRY",
+      "applies_to": [
+        "ATM",
+        "CDM",
+        "CCDM"
+      ],
+      "title": "No sensitive authentication data after authorisation",
+      "severity": "Critical",
+      "objective": "Verify full track data, card verification codes and similar data are not retained after authorisation, on disk, in swap or in memory dumps.",
+      "verification_steps": [
+        "In a lab with test cards, run a transaction and examine disk, page file, temp and crash dump locations for track or card verification data.",
+        "Review application documentation for what is kept after authorisation.",
+        "Review crash dump and diagnostic settings."
+      ],
+      "evidence": [
+        "Lab search results",
+        "Application data retention document",
+        "Dump settings"
+      ],
+      "pass_criteria": "No sensitive authentication data is retained after authorisation.",
+      "remediation": "Remove storage paths, securely wipe, and set dump policy.",
+      "references": [
+        "PCI DSS v4.0"
+      ]
+    },
+    {
+      "id": "CRY-10",
+      "domain": "CRY",
+      "applies_to": [
+        "ATM",
+        "CDM",
+        "CCDM"
+      ],
+      "title": "TLS and PKI certificate management",
+      "severity": "High",
+      "objective": "Verify terminal and server certificates are issued by a controlled CA, validated properly and renewed before expiry.",
+      "verification_steps": [
+        "Review certificate inventory: issuer, key size, algorithm, expiry and private key storage on the terminal.",
+        "Confirm the terminal validates the server certificate chain and name, or pins an approved key.",
+        "Review revocation, renewal and emergency replacement processes."
+      ],
+      "evidence": [
+        "Certificate inventory",
+        "TLS configuration",
+        "Renewal runbook"
+      ],
+      "pass_criteria": "Certificates are from the bank PKI, validated and renewed on time, and private keys are protected.",
+      "remediation": "Fix validation, protect keys and automate renewal.",
+      "references": [
+        "NIST SP 800-53",
+        "NIST SP 800-52"
+      ]
+    },
+    {
+      "id": "CRY-11",
+      "domain": "CRY",
+      "applies_to": [
+        "ATM",
+        "CDM",
+        "CCDM"
+      ],
+      "title": "Key compromise response and custodian governance",
+      "severity": "High",
+      "objective": "Verify key custodians are vetted and trained and that a procedure exists for suspected key compromise, including EPP replacement and key rotation.",
+      "verification_steps": [
+        "Review custodian lists, training and background check records.",
+        "Review the compromise procedure including who decides, what is rotated and how the fleet is affected.",
+        "Walk through a tabletop of a lost or tampered EPP."
+      ],
+      "evidence": [
+        "Custodian register",
+        "Procedure",
+        "Tabletop record"
+      ],
+      "pass_criteria": "Custodians are controlled and the compromise procedure is tested.",
+      "remediation": "Create or update procedures, and hold yearly tabletops.",
+      "references": [
+        "PCI PIN Security Requirements"
+      ]
+    },
+    {
+      "id": "CRY-12",
+      "domain": "CRY",
+      "applies_to": [
+        "ATM",
+        "CDM",
+        "CCDM"
+      ],
+      "title": "EPP tamper response and mode",
+      "severity": "High",
+      "objective": "Verify the EPP erases keys when tamper is detected and the operating mode reflects its secure state.",
+      "verification_steps": [
+        "Review the vendor documentation for the tamper response of the model.",
+        "Confirm production EPPs report the secure operating mode.",
+        "Confirm operational procedures treat a tamper event as key compromise."
+      ],
+      "evidence": [
+        "Vendor documentation",
+        "Mode report",
+        "Procedure"
+      ],
+      "pass_criteria": "Tamper events erase keys and trigger replacement and key renewal.",
+      "remediation": "Update the response procedure and monitoring.",
+      "references": [
+        "PCI PTS POI",
+        "PCI PIN Security Requirements"
+      ]
+    },
+    {
+      "id": "NET-01",
+      "domain": "NET",
+      "applies_to": [
+        "ATM",
+        "CDM",
+        "CCDM"
+      ],
+      "title": "Dedicated terminal network segmentation",
+      "severity": "High",
+      "objective": "Verify terminals are in a dedicated segment isolated from user, server and guest networks.",
+      "verification_steps": [
+        "Review network diagrams and VLAN configuration for terminal segments.",
+        "Confirm no terminal port is on a shared or default VLAN.",
+        "Confirm inter-VLAN routing is controlled by a firewall."
+      ],
+      "evidence": [
+        "Network diagram",
+        "Switch configuration export"
+      ],
+      "pass_criteria": "Terminals sit in dedicated segments and inter-segment traffic is controlled.",
+      "remediation": "Re-segment and apply firewall control.",
+      "references": [
+        "PCI DSS v4.0",
+        "NIST SP 800-53"
+      ]
+    },
+    {
+      "id": "NET-02",
+      "domain": "NET",
+      "applies_to": [
+        "ATM",
+        "CDM",
+        "CCDM"
+      ],
+      "title": "Firewall rules default deny",
+      "severity": "High",
+      "objective": "Verify only required flows between terminals and bank services are allowed.",
+      "verification_steps": [
+        "Review the firewall rule base for the terminal segment.",
+        "Confirm each rule maps to a documented flow with owner and review date.",
+        "Confirm outbound internet access from terminals is denied."
+      ],
+      "evidence": [
+        "Rule base export",
+        "Flow register"
+      ],
+      "pass_criteria": "Default deny is in force and all flows are documented and reviewed.",
+      "remediation": "Remove unused rules and review at fixed intervals.",
+      "references": [
+        "PCI DSS v4.0"
+      ]
+    },
+    {
+      "id": "NET-03",
+      "domain": "NET",
+      "applies_to": [
+        "ATM",
+        "CDM",
+        "CCDM"
+      ],
+      "title": "Network access control at the edge",
+      "severity": "High",
+      "objective": "Verify switch ports or network entry points authenticate the terminal or restrict it by port security.",
+      "verification_steps": [
+        "Review 802.1X, certificate-based or port security configuration on terminal-facing switch ports.",
+        "Confirm unused ports are shut down.",
+        "Review how an unexpected device on a terminal port is detected and alerted."
+      ],
+      "evidence": [
+        "Switch port configuration",
+        "NAC policy",
+        "Alert sample"
+      ],
+      "pass_criteria": "Terminal ports authenticate or restrict devices and unused ports are disabled.",
+      "remediation": "Enable NAC or port security and alert on violations.",
+      "references": [
+        "NIST SP 800-53"
+      ]
+    },
+    {
+      "id": "NET-04",
+      "domain": "NET",
+      "applies_to": [
+        "ATM",
+        "CDM",
+        "CCDM"
+      ],
+      "title": "Site to host tunnel protection",
+      "severity": "High",
+      "objective": "Verify traffic between terminal sites and the bank is protected by an encrypted tunnel such as IPsec or MACsec at the appropriate layer.",
+      "verification_steps": [
+        "Review tunnel configuration, algorithms and key lifetime.",
+        "Confirm tunnel endpoints are authenticated with certificates or strong keys.",
+        "Confirm failure of the tunnel stops traffic rather than falling back to clear text."
+      ],
+      "evidence": [
+        "Tunnel configuration",
+        "Crypto policy",
+        "Failure behaviour notes"
+      ],
+      "pass_criteria": "Strong encryption and authentication protect all terminal traffic with no clear-text fallback.",
+      "remediation": "Apply strong cipher policy and remove fallback.",
+      "references": [
+        "NIST SP 800-53",
+        "PCI DSS v4.0"
+      ]
+    },
+    {
+      "id": "NET-05",
+      "domain": "NET",
+      "applies_to": [
+        "ATM",
+        "CDM",
+        "CCDM"
+      ],
+      "title": "Host protocol protection with mutual authentication",
+      "severity": "Critical",
+      "objective": "Verify NDC, DDC or ISO 8583 messages travel over TLS 1.2 or 1.3 with mutual authentication.",
+      "verification_steps": [
+        "Review the TLS profile on the terminal and the host or switch: versions, ciphers and certificate requirements.",
+        "Confirm client certificate authentication is enforced by the host.",
+        "Confirm the terminal checks the host identity."
+      ],
+      "evidence": [
+        "TLS configuration export",
+        "Cipher policy",
+        "Certificate requirement"
+      ],
+      "pass_criteria": "TLS 1.2 or higher with strong ciphers and mutual authentication is enforced.",
+      "remediation": "Upgrade protocols, enforce client certificates and remove weak ciphers.",
+      "references": [
+        "PCI DSS v4.0",
+        "NIST SP 800-52"
+      ]
+    },
+    {
+      "id": "NET-06",
+      "domain": "NET",
+      "applies_to": [
+        "ATM",
+        "CDM",
+        "CCDM"
+      ],
+      "title": "Message integrity and replay protection",
+      "severity": "Critical",
+      "objective": "Verify host messages are protected by MAC or equivalent so tampered or replayed approvals are rejected by the terminal.",
+      "verification_steps": [
+        "Review message design for MAC, sequence numbers and timestamps.",
+        "Confirm the terminal rejects out-of-sequence or unsigned responses.",
+        "Review how MAC keys are managed (see CRY-03)."
+      ],
+      "evidence": [
+        "Protocol specification",
+        "Terminal behaviour record from lab"
+      ],
+      "pass_criteria": "Messages carry integrity protection and the terminal rejects tampered or replayed responses.",
+      "remediation": "Add MAC and sequence validation and fix error handling.",
+      "references": [
+        "PCI PIN Security Requirements",
+        "ISO 8583"
+      ]
+    },
+    {
+      "id": "NET-07",
+      "domain": "NET",
+      "applies_to": [
+        "ATM",
+        "CDM",
+        "CCDM"
+      ],
+      "title": "Management, patch and EJ server isolation",
+      "severity": "High",
+      "objective": "Verify servers that manage terminals (management, software distribution, EJ collection) are in protected zones, hardened and monitored.",
+      "verification_steps": [
+        "Review server placement, access paths and administrator access.",
+        "Confirm accounts, patching and logging are in line with the bank server standard.",
+        "Confirm terminals can reach only the services they need."
+      ],
+      "evidence": [
+        "Architecture diagram",
+        "Server hardening report",
+        "Access list"
+      ],
+      "pass_criteria": "Management servers are isolated, hardened and monitored.",
+      "remediation": "Isolate zones, apply server standards and review access.",
+      "references": [
+        "PCI DSS v4.0",
+        "NIST SP 800-53"
+      ]
+    },
+    {
+      "id": "NET-08",
+      "domain": "NET",
+      "applies_to": [
+        "ATM",
+        "CDM",
+        "CCDM"
+      ],
+      "title": "Remote support controls",
+      "severity": "High",
+      "objective": "Verify vendor and internal remote support uses approved channels, strong authentication, approval per session and recording.",
+      "verification_steps": [
+        "Review the remote access architecture and which terminals it can reach.",
+        "Confirm MFA, named accounts and ticket-bound, time-limited access.",
+        "Confirm sessions are logged and recordings or command logs are retained."
+      ],
+      "evidence": [
+        "Architecture",
+        "Access policy",
+        "Session log samples"
+      ],
+      "pass_criteria": "Remote access is approved per session, authenticated with MFA and recorded.",
+      "remediation": "Enforce session approval, MFA and recording.",
+      "references": [
+        "PCI DSS v4.0",
+        "NIST SP 800-53"
+      ]
+    },
+    {
+      "id": "NET-09",
+      "domain": "NET",
+      "applies_to": [
+        "ATM",
+        "CDM",
+        "CCDM"
+      ],
+      "title": "Cellular and failover link security",
+      "severity": "Medium",
+      "objective": "Verify cellular and backup links use private APNs or tunnels and the SIM and router are protected.",
+      "verification_steps": [
+        "Review the APN and tunnel design.",
+        "Confirm SIM cards are locked to the device or APN and PIN protected.",
+        "Review router administration access and firmware management."
+      ],
+      "evidence": [
+        "APN configuration",
+        "SIM policy",
+        "Router configuration"
+      ],
+      "pass_criteria": "Failover links meet the same security level as the primary link.",
+      "remediation": "Move to private APNs or tunnels and secure routers.",
+      "references": [
+        "NIST SP 800-53"
+      ]
+    },
+    {
+      "id": "NET-10",
+      "domain": "NET",
+      "applies_to": [
+        "ATM",
+        "CDM",
+        "CCDM"
+      ],
+      "title": "Rogue device and wireless protection",
+      "severity": "High",
+      "objective": "Verify controls exist to detect or prevent unauthorised devices, wireless links and network spoofing near terminals.",
+      "verification_steps": [
+        "Review DHCP snooping, ARP inspection and similar switch features where applicable.",
+        "Review periodic site scans for rogue wireless devices.",
+        "Confirm terminal radios are disabled (see LOG-16)."
+      ],
+      "evidence": [
+        "Switch security configuration",
+        "Scan reports"
+      ],
+      "pass_criteria": "Rogue devices and spoofing attempts are prevented or detected and handled.",
+      "remediation": "Enable features and schedule scans.",
+      "references": [
+        "NIST SP 800-53"
+      ]
+    },
+    {
+      "id": "NET-11",
+      "domain": "NET",
+      "applies_to": [
+        "ATM",
+        "CDM",
+        "CCDM"
+      ],
+      "title": "Egress and name resolution control",
+      "severity": "Medium",
+      "objective": "Verify terminals can only resolve and connect to approved destinations.",
+      "verification_steps": [
+        "Review DNS and routing configuration used by terminals.",
+        "Confirm hosts files or static entries exist for critical services where policy requires.",
+        "Confirm denied egress is logged."
+      ],
+      "evidence": [
+        "DNS configuration",
+        "Firewall egress logs"
+      ],
+      "pass_criteria": "Terminals reach only approved destinations and denied attempts are logged.",
+      "remediation": "Restrict DNS and egress, and log denials.",
+      "references": [
+        "NIST SP 800-53"
+      ]
+    },
+    {
+      "id": "CDM-01",
+      "domain": "CDM",
+      "applies_to": [
+        "CDM",
+        "CCDM"
+      ],
+      "title": "Note validation and counterfeit rejection configuration",
+      "severity": "Critical",
+      "objective": "Verify note acceptance validation settings are at the bank standard and that suspect notes are rejected and logged.",
+      "verification_steps": [
+        "Review the acceptor model, firmware and validation configuration against the vendor and central bank guidance.",
+        "Confirm currency and denomination tables are current and updated through a controlled process.",
+        "Review how suspect and rejected notes are logged and reported."
+      ],
+      "evidence": [
+        "Acceptor configuration",
+        "Currency table version",
+        "Reject log sample"
+      ],
+      "pass_criteria": "Validation is at the standard level, tables are current and rejects are logged.",
+      "remediation": "Update firmware and tables and set the standard configuration.",
+      "references": [
+        "Regulator or central bank ATM security directives"
+      ]
+    },
+    {
+      "id": "CDM-02",
+      "domain": "CDM",
+      "applies_to": [
+        "CDM",
+        "CCDM"
+      ],
+      "title": "Escrow, retract and purge handling",
+      "severity": "High",
+      "objective": "Verify cash that is not accepted is returned or retracted under control and that no cash can be left unaccounted for.",
+      "verification_steps": [
+        "Review escrow design: timeouts, power loss, cancel and error paths and the resulting accounting.",
+        "Confirm retracted cash is recorded and credited or reported under policy.",
+        "Confirm purge events are logged and reconciled."
+      ],
+      "evidence": [
+        "Design documentation",
+        "Test results in lab",
+        "Reconciliation records"
+      ],
+      "pass_criteria": "Every escrow outcome is recorded and reconciled.",
+      "remediation": "Fix error paths and reconciliation reporting.",
+      "references": [
+        "Regulator or central bank ATM security directives"
+      ]
+    },
+    {
+      "id": "CDM-03",
+      "domain": "CDM",
+      "applies_to": [
+        "CDM",
+        "CCDM"
+      ],
+      "title": "Cassette and bin reconciliation",
+      "severity": "Critical",
+      "objective": "Verify the cash counted by the machine, the cash in cassettes and the amount credited to customers reconcile at each servicing.",
+      "verification_steps": [
+        "Select a sample of servicings and compare machine counters, physical count and host credits.",
+        "Confirm differences are investigated and recorded with a threshold for escalation.",
+        "Confirm dual custody during emptying and counting."
+      ],
+      "evidence": [
+        "Servicing records",
+        "Count sheets",
+        "Host credit report"
+      ],
+      "pass_criteria": "Differences are zero or within tolerance and every difference is investigated.",
+      "remediation": "Improve procedures and reporting, and train staff.",
+      "references": [
+        "Regulator or central bank ATM security directives",
+        "ISO/IEC 27001"
+      ]
+    },
+    {
+      "id": "CDM-04",
+      "domain": "CDM",
+      "applies_to": [
+        "CDM",
+        "CCDM"
+      ],
+      "title": "Envelope and envelope-less deposit verification",
+      "severity": "High",
+      "objective": "Verify the deposit mode used is controlled, and that credit and verification rules fit the mode (for example envelope content verified by two people).",
+      "verification_steps": [
+        "Review the deposit mode design and the credit rules (provisional versus verified credit).",
+        "For envelope deposits, review opening, counting and dual verification procedures.",
+        "For envelope-less deposits, review machine counting accuracy and dispute handling."
+      ],
+      "evidence": [
+        "Process documentation",
+        "Dual control records",
+        "Dispute log"
+      ],
+      "pass_criteria": "Credit rules match the deposit mode and verification is dual controlled where required.",
+      "remediation": "Align credit rules and strengthen verification.",
+      "references": [
+        "Regulator or central bank ATM security directives"
+      ]
+    },
+    {
+      "id": "CDM-05",
+      "domain": "CDM",
+      "applies_to": [
+        "CDM",
+        "CCDM"
+      ],
+      "title": "Cash credit conditions and error cases",
+      "severity": "Critical",
+      "objective": "Verify the host credits an account only after a validated count and that communication or power faults cannot result in credit without cash or cash without credit.",
+      "verification_steps": [
+        "Review the transaction flow and acknowledgement design.",
+        "Review how interruptions between count and credit are handled and logged.",
+        "Review test results for fault cases in the lab."
+      ],
+      "evidence": [
+        "Flow diagram",
+        "Fault test results",
+        "Exception queue report"
+      ],
+      "pass_criteria": "Interrupted transactions result in a defined, reconciled outcome.",
+      "remediation": "Add acknowledgements, reversal handling and exception reporting.",
+      "references": [
+        "Regulator or central bank ATM security directives"
+      ]
+    },
+    {
+      "id": "CDM-06",
+      "domain": "CDM",
+      "applies_to": [
+        "CCDM"
+      ],
+      "title": "Cheque MICR and OCR validation",
+      "severity": "High",
+      "objective": "Verify MICR line and amount recognition are validated, and mismatches are routed to manual review.",
+      "verification_steps": [
+        "Review recognition thresholds and the handling of low-confidence reads.",
+        "Confirm the amount and account data are cross-checked where the process allows.",
+        "Review mismatch and reject rates."
+      ],
+      "evidence": [
+        "Configuration",
+        "Reject statistics",
+        "Manual review procedure"
+      ],
+      "pass_criteria": "Recognition thresholds are set and mismatches are reviewed.",
+      "remediation": "Tune thresholds and define manual review.",
+      "references": [
+        "Regulator or central bank ATM security directives"
+      ]
+    },
+    {
+      "id": "CDM-07",
+      "domain": "CDM",
+      "applies_to": [
+        "CCDM"
+      ],
+      "title": "Cheque security feature checks",
+      "severity": "Medium",
+      "objective": "Verify ultraviolet, infrared or other image-based security feature checks are enabled where the scanner supports them.",
+      "verification_steps": [
+        "Review scanner capabilities and enabled features.",
+        "Review how failed checks are queued and decided.",
+        "Compare detection settings with the cheque standards in the market."
+      ],
+      "evidence": [
+        "Scanner capability sheet",
+        "Configuration",
+        "Queue report"
+      ],
+      "pass_criteria": "Supported features are enabled and failures reviewed.",
+      "remediation": "Enable features and define decision workflow.",
+      "references": [
+        "Regulator or central bank ATM security directives"
+      ]
+    },
+    {
+      "id": "CDM-08",
+      "domain": "CDM",
+      "applies_to": [
+        "CCDM"
+      ],
+      "title": "Cheque image protection at rest and in transit",
+      "severity": "High",
+      "objective": "Verify cheque images are encrypted on the terminal, in transit and in downstream storage, and are removed from the terminal after transfer.",
+      "verification_steps": [
+        "Review storage on the terminal, including temporary files.",
+        "Confirm encryption in transit between terminal and the capture platform.",
+        "Review retention and deletion at the terminal and downstream."
+      ],
+      "evidence": [
+        "Storage review",
+        "TLS configuration",
+        "Retention policy"
+      ],
+      "pass_criteria": "Images are encrypted at rest and in transit and deleted from the terminal promptly.",
+      "remediation": "Encrypt storage and clean up temporary data.",
+      "references": [
+        "PCI DSS v4.0"
+      ]
+    },
+    {
+      "id": "CDM-09",
+      "domain": "CDM",
+      "applies_to": [
+        "CCDM"
+      ],
+      "title": "Duplicate cheque deposit detection",
+      "severity": "High",
+      "objective": "Verify the platform detects the same cheque presented twice across channels, terminals and days.",
+      "verification_steps": [
+        "Review duplicate detection keys such as MICR data, amount and image hash.",
+        "Confirm detection covers other deposit channels and time windows.",
+        "Review handling of detected duplicates."
+      ],
+      "evidence": [
+        "Detection rule documentation",
+        "Alert samples"
+      ],
+      "pass_criteria": "Duplicates are detected across channels and handled by an owner.",
+      "remediation": "Add rules and cross-channel feeds.",
+      "references": [
+        "Regulator or central bank ATM security directives"
+      ]
+    },
+    {
+      "id": "CDM-10",
+      "domain": "CDM",
+      "applies_to": [
+        "CCDM"
+      ],
+      "title": "Clearing and cutoff reconciliation",
+      "severity": "Medium",
+      "objective": "Verify cheques captured by terminals reach clearing with correct cutoff and that every item is reconciled.",
+      "verification_steps": [
+        "Review end of day reconciliation between terminals and clearing batches.",
+        "Confirm cutoff handling for weekends and holidays.",
+        "Review unmatched item handling."
+      ],
+      "evidence": [
+        "Reconciliation reports",
+        "Cutoff procedure"
+      ],
+      "pass_criteria": "Items reconcile daily and exceptions are resolved within policy.",
+      "remediation": "Add reconciliation controls.",
+      "references": [
+        "Regulator or central bank ATM security directives"
+      ]
+    },
+    {
+      "id": "CDM-11",
+      "domain": "CDM",
+      "applies_to": [
+        "CDM",
+        "CCDM"
+      ],
+      "title": "Dispute and fraud audit trail",
+      "severity": "High",
+      "objective": "Verify the bank can reconstruct any deposit from stored images, count records and journal entries for the retention period.",
+      "verification_steps": [
+        "Select a sample of deposits and reconstruct the transaction.",
+        "Confirm records are access-controlled and tamper-evident.",
+        "Confirm retention periods satisfy dispute and legal requirements."
+      ],
+      "evidence": [
+        "Reconstruction results",
+        "Retention policy",
+        "Access controls"
+      ],
+      "pass_criteria": "Sample deposits can be fully reconstructed from records.",
+      "remediation": "Fill logging gaps and set retention.",
+      "references": [
+        "Regulator or central bank ATM security directives",
+        "PCI DSS v4.0"
+      ]
+    },
+    {
+      "id": "CDM-12",
+      "domain": "CDM",
+      "applies_to": [
+        "CDM",
+        "CCDM"
+      ],
+      "title": "Deposit module jam handling and cassette access",
+      "severity": "Medium",
+      "objective": "Verify jam clearing and deposit module servicing are restricted to authorised staff with logs and dual custody for cash.",
+      "verification_steps": [
+        "Review procedures and roles for clearing jams and removing deposit cassettes.",
+        "Confirm logging of door and module open events and their reconciliation to work orders.",
+        "Confirm staff cannot open the module without authentication."
+      ],
+      "evidence": [
+        "Procedures",
+        "Event logs",
+        "Work orders"
+      ],
+      "pass_criteria": "Servicing is authorised, logged and matches work orders.",
+      "remediation": "Add controls and training.",
+      "references": [
+        "Regulator or central bank ATM security directives"
+      ]
+    },
+    {
+      "id": "CDM-13",
+      "domain": "CDM",
+      "applies_to": [
+        "CDM",
+        "CCDM"
+      ],
+      "title": "Deposit limits and unusual deposit monitoring",
+      "severity": "Medium",
+      "objective": "Verify limits exist at transaction, daily and account levels and unusual deposit patterns are monitored.",
+      "verification_steps": [
+        "Review limit configuration for terminal and host.",
+        "Review detection logic for repeated deposits near thresholds, or unusual terminal use.",
+        "Confirm alerts have owners and response times."
+      ],
+      "evidence": [
+        "Limit configuration",
+        "Rule documentation",
+        "Alert samples"
+      ],
+      "pass_criteria": "Limits are enforced and unusual patterns generate reviewed alerts.",
+      "remediation": "Set limits and add monitoring.",
+      "references": [
+        "Regulator or central bank ATM security directives"
+      ]
+    },
+    {
+      "id": "CDM-14",
+      "domain": "CDM",
+      "applies_to": [
+        "CCDM"
+      ],
+      "title": "Cheque storage and custody",
+      "severity": "Medium",
+      "objective": "Verify physical cheques held in the machine are stored securely and handed over with a chain of custody.",
+      "verification_steps": [
+        "Review handover records between servicing staff and processing.",
+        "Confirm count of cheques in the bin matches the electronic record.",
+        "Confirm storage and transport controls."
+      ],
+      "evidence": [
+        "Custody records",
+        "Reconciliation of counts"
+      ],
+      "pass_criteria": "Physical items match electronic records with documented custody.",
+      "remediation": "Introduce reconciliation and custody forms.",
+      "references": [
+        "Regulator or central bank ATM security directives"
+      ]
+    },
+    {
+      "id": "MON-01",
+      "domain": "MON",
+      "applies_to": [
+        "ATM",
+        "CDM",
+        "CCDM"
+      ],
+      "title": "Electronic journal integrity",
+      "severity": "High",
+      "objective": "Verify the electronic journal is tamper-evident, access-controlled and complete.",
+      "verification_steps": [
+        "Review how the EJ is written, protected on the terminal and transferred.",
+        "Confirm integrity protection such as signing or hashing and sequence numbering.",
+        "Review access rights and test detection of a gap in sequence in the lab."
+      ],
+      "evidence": [
+        "EJ design",
+        "Access listing",
+        "Lab results"
+      ],
+      "pass_criteria": "EJ entries are complete, ordered, protected and gaps are detected.",
+      "remediation": "Add integrity protection and restrict access.",
+      "references": [
+        "PCI DSS v4.0",
+        "Regulator or central bank ATM security directives"
+      ]
+    },
+    {
+      "id": "MON-02",
+      "domain": "MON",
+      "applies_to": [
+        "ATM",
+        "CDM",
+        "CCDM"
+      ],
+      "title": "PAN masking in EJ and logs",
+      "severity": "Critical",
+      "objective": "Verify EJ and all logs mask PAN and exclude PIN and sensitive authentication data.",
+      "verification_steps": [
+        "Review a sample of EJ and log entries from test transactions for PAN formatting.",
+        "Confirm masking is applied at write time and not only on display.",
+        "Review the log content approval process for new releases."
+      ],
+      "evidence": [
+        "Redacted samples",
+        "Masking design"
+      ],
+      "pass_criteria": "No unmasked PAN or sensitive authentication data is written.",
+      "remediation": "Fix logging code and purge historical data.",
+      "references": [
+        "PCI DSS v4.0"
+      ]
+    },
+    {
+      "id": "MON-03",
+      "domain": "MON",
+      "applies_to": [
+        "ATM",
+        "CDM",
+        "CCDM"
+      ],
+      "title": "Security telemetry to the SIEM",
+      "severity": "High",
+      "objective": "Verify operating system, Sysmon or equivalent, FIM and device control events reach the SIEM with the required fields.",
+      "verification_steps": [
+        "Review the log source inventory and sample events from several terminals.",
+        "Confirm event timestamps, terminal ID and user are present.",
+        "Check the dropout or silent device alerting."
+      ],
+      "evidence": [
+        "Log source inventory",
+        "Sample events",
+        "Silent device report"
+      ],
+      "pass_criteria": "Required event categories arrive reliably and silent terminals are flagged.",
+      "remediation": "Complete log sources and silence alerts.",
+      "references": [
+        "PCI DSS v4.0",
+        "NIST SP 800-53"
+      ]
+    },
+    {
+      "id": "MON-04",
+      "domain": "MON",
+      "applies_to": [
+        "ATM",
+        "CDM",
+        "CCDM"
+      ],
+      "title": "XFS and application events",
+      "severity": "Medium",
+      "objective": "Verify device errors, XFS events and application security events are forwarded and parsed.",
+      "verification_steps": [
+        "Review the list of device and application events forwarded.",
+        "Check parsing and mapping for key events such as cassette changes and supervisor logins.",
+        "Confirm retention of these events."
+      ],
+      "evidence": [
+        "Event mapping",
+        "Sample events"
+      ],
+      "pass_criteria": "Key application and XFS events are available to the SOC.",
+      "remediation": "Add and parse missing events.",
+      "references": [
+        "PCI DSS v4.0"
+      ]
+    },
+    {
+      "id": "MON-05",
+      "domain": "MON",
+      "applies_to": [
+        "ATM",
+        "CDM",
+        "CCDM"
+      ],
+      "title": "Physical tamper alerts to the SOC",
+      "severity": "High",
+      "objective": "Verify door open, seismic, heat, tilt and cabinet open events are sent to the SOC with a defined response.",
+      "verification_steps": [
+        "Review alert flows from the alarm panel and the terminal.",
+        "Review response procedures and measured response times.",
+        "Test with a coordinated event and capture the timeline."
+      ],
+      "evidence": [
+        "Alert flow diagram",
+        "Test timeline",
+        "Response SLA"
+      ],
+      "pass_criteria": "Tamper events are received and handled within the SLA.",
+      "remediation": "Fix routing and define response duties.",
+      "references": [
+        "Regulator or central bank ATM security directives"
+      ]
+    },
+    {
+      "id": "MON-06",
+      "domain": "MON",
+      "applies_to": [
+        "ATM",
+        "CDM",
+        "CCDM"
+      ],
+      "title": "Anomaly monitoring of dispense and deposit patterns",
+      "severity": "High",
+      "objective": "Verify monitoring detects abnormal cash movements across a terminal or the fleet.",
+      "verification_steps": [
+        "Review detection use cases, thresholds and data sources.",
+        "Review alert samples and investigation outcomes.",
+        "Check that rules include sudden spikes, repeated small transactions and terminals going offline in groups."
+      ],
+      "evidence": [
+        "Use case list",
+        "Alert metrics",
+        "Investigation records"
+      ],
+      "pass_criteria": "Documented rules produce reviewed alerts with owners.",
+      "remediation": "Add use cases and tune thresholds.",
+      "references": [
+        "Regulator or central bank ATM security directives"
+      ]
+    },
+    {
+      "id": "MON-07",
+      "domain": "MON",
+      "applies_to": [
+        "ATM",
+        "CDM",
+        "CCDM"
+      ],
+      "title": "Maintenance, reboot and device change alerts",
+      "severity": "Medium",
+      "objective": "Verify off-hours maintenance, unexpected reboots, and new device attachments raise alerts correlated with work orders.",
+      "verification_steps": [
+        "Review alert logic against work order data.",
+        "Review a sample of alerts and the closure notes.",
+        "Confirm unexplained events are escalated."
+      ],
+      "evidence": [
+        "Rule documentation",
+        "Alert samples",
+        "Work orders"
+      ],
+      "pass_criteria": "Unplanned maintenance and device changes are flagged and reviewed.",
+      "remediation": "Correlate alerts with ticketing and escalate unexplained events.",
+      "references": [
+        "NIST SP 800-53"
+      ]
+    },
+    {
+      "id": "MON-08",
+      "domain": "MON",
+      "applies_to": [
+        "ATM",
+        "CDM",
+        "CCDM"
+      ],
+      "title": "Terminal compromise incident response",
+      "severity": "High",
+      "objective": "Verify a documented plan covers suspected terminal compromise, including containment and customer communication.",
+      "verification_steps": [
+        "Review the playbook for roles, decision rights and timelines.",
+        "Review how a terminal is isolated, and how cash and cards are protected.",
+        "Review lessons learned from past events or exercises."
+      ],
+      "evidence": [
+        "Playbook",
+        "Exercise record"
+      ],
+      "pass_criteria": "A tested playbook exists and the roles are staffed.",
+      "remediation": "Write or update the playbook and exercise it.",
+      "references": [
+        "ISO/IEC 27001",
+        "PCI DSS v4.0"
+      ]
+    },
+    {
+      "id": "MON-09",
+      "domain": "MON",
+      "applies_to": [
+        "ATM",
+        "CDM",
+        "CCDM"
+      ],
+      "title": "Forensic evidence preservation",
+      "severity": "Medium",
+      "objective": "Verify evidence is preserved in a defensible manner after an incident.",
+      "verification_steps": [
+        "Review procedures for disk imaging, log preservation and chain of custody.",
+        "Confirm tooling and trained staff are available.",
+        "Confirm retention periods."
+      ],
+      "evidence": [
+        "Procedure",
+        "Training records",
+        "Tooling inventory"
+      ],
+      "pass_criteria": "Evidence handling is documented and staff are trained.",
+      "remediation": "Add procedures and training.",
+      "references": [
+        "ISO/IEC 27001"
+      ]
+    },
+    {
+      "id": "MON-10",
+      "domain": "MON",
+      "applies_to": [
+        "ATM",
+        "CDM",
+        "CCDM"
+      ],
+      "title": "Time synchronisation and log retention",
+      "severity": "Low",
+      "objective": "Verify terminals and servers use a trusted time source and logs are retained for the required period.",
+      "verification_steps": [
+        "Review time synchronisation configuration and drift reports.",
+        "Review retention in the SIEM and archive.",
+        "Confirm logs cannot be modified after collection."
+      ],
+      "evidence": [
+        "Time configuration",
+        "Retention policy"
+      ],
+      "pass_criteria": "Time is synchronised and retention meets the policy.",
+      "remediation": "Fix time sources and retention.",
+      "references": [
+        "PCI DSS v4.0"
+      ]
+    },
+    {
+      "id": "GOV-01",
+      "domain": "GOV",
+      "applies_to": [
+        "ATM",
+        "CDM",
+        "CCDM"
+      ],
+      "title": "Asset inventory and configuration baseline",
+      "severity": "High",
+      "objective": "Verify an accurate inventory exists for every terminal with hardware, firmware, OS image and configuration baselines.",
+      "verification_steps": [
+        "Compare the inventory with a physical sample for at least ten terminals.",
+        "Review the baseline for each model and image.",
+        "Review drift detection and reporting."
+      ],
+      "evidence": [
+        "Inventory",
+        "Baseline documents",
+        "Drift report"
+      ],
+      "pass_criteria": "Inventory matches reality and drift is reported.",
+      "remediation": "Reconcile inventory and implement drift reporting.",
+      "references": [
+        "PCI DSS v4.0",
+        "ISO/IEC 27001"
+      ]
+    },
+    {
+      "id": "GOV-02",
+      "domain": "GOV",
+      "applies_to": [
+        "ATM",
+        "CDM",
+        "CCDM"
+      ],
+      "title": "Gold image and fleet change control",
+      "severity": "High",
+      "objective": "Verify software and image changes are tested, approved, staged and reversible.",
+      "verification_steps": [
+        "Review change records for the last releases.",
+        "Confirm signing and integrity checks of deployed packages.",
+        "Review rollback capability."
+      ],
+      "evidence": [
+        "Change records",
+        "Release tests",
+        "Rollback plan"
+      ],
+      "pass_criteria": "Changes follow control and can be rolled back.",
+      "remediation": "Define release gates and rollback.",
+      "references": [
+        "PCI DSS v4.0",
+        "ISO/IEC 27001"
+      ]
+    },
+    {
+      "id": "GOV-03",
+      "domain": "GOV",
+      "applies_to": [
+        "ATM",
+        "CDM",
+        "CCDM"
+      ],
+      "title": "Cash-in-transit and servicing procedures",
+      "severity": "High",
+      "objective": "Verify procedures protect cash handling, with dual custody, identity verification and tamper checks at each visit.",
+      "verification_steps": [
+        "Review procedures and records for a sample of visits.",
+        "Confirm staff identity verification and work order matching.",
+        "Confirm tamper and anomaly checks are part of every visit."
+      ],
+      "evidence": [
+        "Procedures",
+        "Visit records",
+        "Interview notes"
+      ],
+      "pass_criteria": "Procedures are followed and records are complete.",
+      "remediation": "Update procedures and audit regularly.",
+      "references": [
+        "Regulator or central bank ATM security directives",
+        "ISO/IEC 27001"
+      ]
+    },
+    {
+      "id": "GOV-04",
+      "domain": "GOV",
+      "applies_to": [
+        "ATM",
+        "CDM",
+        "CCDM"
+      ],
+      "title": "Vendor maintenance access",
+      "severity": "High",
+      "objective": "Verify vendor engineers are authenticated, access is tied to tickets, and their activity is logged.",
+      "verification_steps": [
+        "Review engineer onboarding, credentials and tools.",
+        "Review a sample of vendor visits and tickets against logs.",
+        "Confirm vendor tools are controlled and not left installed."
+      ],
+      "evidence": [
+        "Access records",
+        "Tickets",
+        "Tool inventory"
+      ],
+      "pass_criteria": "Vendor access is ticketed, authenticated and logged.",
+      "remediation": "Enforce ticket-bound access and tool control.",
+      "references": [
+        "ISO/IEC 27001",
+        "PCI DSS v4.0"
+      ]
+    },
+    {
+      "id": "GOV-05",
+      "domain": "GOV",
+      "applies_to": [
+        "ATM",
+        "CDM",
+        "CCDM"
+      ],
+      "title": "Vendor security assurance and patch commitments",
+      "severity": "Medium",
+      "objective": "Verify contracts and reviews require timely security fixes, disclosure and assurance.",
+      "verification_steps": [
+        "Review contract clauses for vulnerability handling.",
+        "Review vendor patch timelines for the last year.",
+        "Review assurance evidence such as certifications."
+      ],
+      "evidence": [
+        "Contract clauses",
+        "Patch timeline",
+        "Assurance reports"
+      ],
+      "pass_criteria": "Contract terms and performance support the bank's patch policy.",
+      "remediation": "Negotiate terms and manage performance.",
+      "references": [
+        "ISO/IEC 27001"
+      ]
+    },
+    {
+      "id": "GOV-06",
+      "domain": "GOV",
+      "applies_to": [
+        "ATM",
+        "CDM",
+        "CCDM"
+      ],
+      "title": "Decommissioning and media sanitisation",
+      "severity": "Medium",
+      "objective": "Verify retired terminals have disks, keys and certificates removed or destroyed with evidence.",
+      "verification_steps": [
+        "Review the decommission procedure and records.",
+        "Confirm keys are erased and certificates revoked.",
+        "Confirm disposal certificates for media."
+      ],
+      "evidence": [
+        "Procedure",
+        "Records",
+        "Disposal certificates"
+      ],
+      "pass_criteria": "Retired terminals leave no data or credentials.",
+      "remediation": "Add steps and verify with audits.",
+      "references": [
+        "PCI DSS v4.0",
+        "ISO/IEC 27001"
+      ]
+    },
+    {
+      "id": "GOV-07",
+      "domain": "GOV",
+      "applies_to": [
+        "ATM",
+        "CDM",
+        "CCDM"
+      ],
+      "title": "Exception register for legacy terminals",
+      "severity": "Medium",
+      "objective": "Verify risk exceptions for legacy models are documented, time-bound, approved and paired with compensating controls.",
+      "verification_steps": [
+        "Review the exception register.",
+        "Check approvals, expiry dates and controls.",
+        "Review progress against plans."
+      ],
+      "evidence": [
+        "Register",
+        "Approvals",
+        "Progress reports"
+      ],
+      "pass_criteria": "Exceptions are approved, dated and have compensating controls.",
+      "remediation": "Close or renew exceptions with evidence.",
+      "references": [
+        "ISO/IEC 27001"
+      ]
+    },
+    {
+      "id": "GOV-08",
+      "domain": "GOV",
+      "applies_to": [
+        "ATM",
+        "CDM",
+        "CCDM"
+      ],
+      "title": "Assessment programme and lab terminal",
+      "severity": "Medium",
+      "objective": "Verify a regular assessment programme exists, including a lab terminal that matches production images for safe testing.",
+      "verification_steps": [
+        "Review the assessment calendar and recent reports.",
+        "Confirm a lab terminal matches the production build.",
+        "Review how findings are tracked to closure."
+      ],
+      "evidence": [
+        "Assessment plan",
+        "Lab build record",
+        "Finding tracker"
+      ],
+      "pass_criteria": "Assessments occur on schedule and findings are closed.",
+      "remediation": "Fund the programme and track closure.",
+      "references": [
+        "ISO/IEC 27001",
+        "PCI DSS v4.0"
+      ]
+    },
+    {
+      "id": "GOV-09",
+      "domain": "GOV",
+      "applies_to": [
+        "ATM",
+        "CDM",
+        "CCDM"
+      ],
+      "title": "Staff awareness and screening",
+      "severity": "Low",
+      "objective": "Verify staff with terminal access are screened and trained on ATM-specific threats.",
+      "verification_steps": [
+        "Review training content and attendance.",
+        "Review screening for key custodians and engineers.",
+        "Review how staff report suspicious activity at terminals."
+      ],
+      "evidence": [
+        "Training records",
+        "Screening policy"
+      ],
+      "pass_criteria": "Relevant staff are screened and trained.",
+      "remediation": "Update training and screening policy.",
+      "references": [
+        "ISO/IEC 27001"
+      ]
+    },
+    {
+      "id": "GOV-10",
+      "domain": "GOV",
+      "applies_to": [
+        "ATM",
+        "CDM",
+        "CCDM"
+      ],
+      "title": "Regulatory and standards mapping",
+      "severity": "Low",
+      "objective": "Verify the bank maintains a current mapping between its controls and regulator, card scheme and industry requirements.",
+      "verification_steps": [
+        "Review the mapping document and its owner.",
+        "Sample mapped controls to verify evidence.",
+        "Review how new requirements are assessed."
+      ],
+      "evidence": [
+        "Mapping document",
+        "Sample evidence"
+      ],
+      "pass_criteria": "The mapping is current and its evidence is available.",
+      "remediation": "Assign an owner and refresh annually.",
+      "references": [
+        "Regulator or central bank ATM security directives",
+        "PCI DSS v4.0",
+        "PCI PTS POI"
+      ]
+    }
+  ]
+}

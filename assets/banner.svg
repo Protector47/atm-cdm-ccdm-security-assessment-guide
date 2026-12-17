@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="320" viewBox="0 0 1280 320" role="img" aria-labelledby="t d">
+  <title id="t">ATM, CDM and CCDM Security Assessment Guide</title>
+  <desc id="d">Banner with three terminal outlines and the repository title</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b1220"/>
+      <stop offset="1" stop-color="#111c33"/>
+    </linearGradient>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M32 0H0V32" fill="none" stroke="#1c2a47" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="1280" height="320" fill="url(#bg)"/>
+  <rect width="1280" height="320" fill="url(#grid)"/>
+  <rect x="0" y="0" width="8" height="320" fill="#2dd4bf"/>
+
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">
+    <text x="56" y="92" fill="#2dd4bf" font-size="18" letter-spacing="3">PROTECTOR47 / BANKING TERMINAL SECURITY</text>
+    <text x="56" y="152" fill="#f1f5f9" font-size="44" font-weight="700">ATM, CDM and CCDM</text>
+    <text x="56" y="204" fill="#f1f5f9" font-size="44" font-weight="700">Security Assessment Guide</text>
+    <text x="56" y="250" fill="#94a3b8" font-size="18">99 controls  |  9 guides  |  offline checklist CLI  |  authorised VAPT only</text>
+  </g>
+
+  <g fill="none" stroke="#2dd4bf" stroke-width="2.5" stroke-linejoin="round">
+    <!-- ATM -->
+    <g transform="translate(790 54)">
+      <rect x="0" y="0" width="120" height="190" rx="8"/>
+      <rect x="14" y="16" width="92" height="52" rx="4" stroke="#60a5fa"/>
+      <rect x="14" y="82" width="38" height="10" rx="2"/>
+      <rect x="62" y="80" width="44" height="30" rx="3"/>
+      <rect x="14" y="128" width="92" height="12" rx="2" stroke="#f59e0b"/>
+      <rect x="14" y="156" width="92" height="20" rx="3"/>
+    </g>
+    <!-- CDM -->
+    <g transform="translate(940 54)">
+      <rect x="0" y="0" width="120" height="190" rx="8"/>
+      <rect x="14" y="16" width="92" height="52" rx="4" stroke="#60a5fa"/>
+      <rect x="14" y="82" width="38" height="10" rx="2"/>
+      <rect x="62" y="80" width="44" height="30" rx="3"/>
+      <path d="M14 134H106M14 146H106" stroke="#f59e0b"/>
+      <rect x="14" y="156" width="92" height="20" rx="3"/>
+    </g>
+    <!-- CCDM -->
+    <g transform="translate(1090 54)">
+      <rect x="0" y="0" width="120" height="190" rx="8"/>
+      <rect x="14" y="16" width="92" height="52" rx="4" stroke="#60a5fa"/>
+      <rect x="14" y="82" width="38" height="10" rx="2"/>
+      <rect x="62" y="80" width="44" height="30" rx="3"/>
+      <path d="M14 134H106M14 146H106" stroke="#f59e0b"/>
+      <rect x="14" y="156" width="92" height="8" rx="2" stroke="#a78bfa"/>
+      <rect x="14" y="168" width="92" height="8" rx="2" stroke="#a78bfa"/>
+    </g>
+  </g>
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="16" fill="#cbd5e1" text-anchor="middle">
+    <text x="850" y="278">ATM</text>
+    <text x="1000" y="278">CDM</text>
+    <text x="1150" y="278">CCDM</text>
+  </g>
+</svg>

@@ -1,0 +1,487 @@
+{
+  "schema_version": 1,
+  "assessment": {
+    "name": "SAMPLE DATA: fictional CCDM assessment for Example Bank",
+    "terminal_type": "CCDM",
+    "assessor": "Sample Assessor",
+    "date": "2026-01-15",
+    "sample_data": true
+  },
+  "results": [
+    {
+      "id": "PHY-01",
+      "status": "pass",
+      "notes": ""
+    },
+    {
+      "id": "PHY-02",
+      "status": "pass",
+      "notes": ""
+    },
+    {
+      "id": "PHY-03",
+      "status": "pass",
+      "notes": ""
+    },
+    {
+      "id": "PHY-04",
+      "status": "pass",
+      "notes": ""
+    },
+    {
+      "id": "PHY-05",
+      "status": "pass",
+      "notes": ""
+    },
+    {
+      "id": "PHY-06",
+      "status": "pass",
+      "notes": ""
+    },
+    {
+      "id": "PHY-07",
+      "status": "fail",
+      "notes": "SAMPLE: Safe code unchanged since install per the fictional change log."
+    },
+    {
+      "id": "PHY-08",
+      "status": "pass",
+      "notes": ""
+    },
+    {
+      "id": "PHY-09",
+      "status": "pass",
+      "notes": ""
+    },
+    {
+      "id": "PHY-10",
+      "status": "pass",
+      "notes": ""
+    },
+    {
+      "id": "PHY-11",
+      "status": "pass",
+      "notes": ""
+    },
+    {
+      "id": "PHY-12",
+      "status": "pass",
+      "notes": ""
+    },
+    {
+      "id": "PHY-13",
+      "status": "pass",
+      "notes": ""
+    },
+    {
+      "id": "PHY-14",
+      "status": "na",
+      "notes": "SAMPLE: Fictional low-risk indoor site."
+    },
+    {
+      "id": "LOG-01",
+      "status": "pass",
+      "notes": ""
+    },
+    {
+      "id": "LOG-02",
+      "status": "pass",
+      "notes": ""
+    },
+    {
+      "id": "LOG-03",
+      "status": "pass",
+      "notes": ""
+    },
+    {
+      "id": "LOG-04",
+      "status": "pass",
+      "notes": ""
+    },
+    {
+      "id": "LOG-05",
+      "status": "pass",
+      "notes": ""
+    },
+    {
+      "id": "LOG-06",
+      "status": "pass",
+      "notes": ""
+    },
+    {
+      "id": "LOG-07",
+      "status": "pass",
+      "notes": ""
+    },
+    {
+      "id": "LOG-08",
+      "status": "fail",
+      "notes": "SAMPLE: Two items on the escape test list were not blocked on image 2.4 (fictional)."
+    },
+    {
+      "id": "LOG-09",
+      "status": "pass",
+      "notes": ""
+    },
+    {
+      "id": "LOG-10",
+      "status": "pass",
+      "notes": ""
+    },
+    {
+      "id": "LOG-11",
+      "status": "pass",
+      "notes": ""
+    },
+    {
+      "id": "LOG-12",
+      "status": "pass",
+      "notes": ""
+    },
+    {
+      "id": "LOG-13",
+      "status": "pass",
+      "notes": ""
+    },
+    {
+      "id": "LOG-14",
+      "status": "pass",
+      "notes": ""
+    },
+    {
+      "id": "LOG-15",
+      "status": "pass",
+      "notes": ""
+    },
+    {
+      "id": "LOG-16",
+      "status": "pass",
+      "notes": ""
+    },
+    {
+      "id": "LOG-17",
+      "status": "pass",
+      "notes": ""
+    },
+    {
+      "id": "XFS-01",
+      "status": "pass",
+      "notes": ""
+    },
+    {
+      "id": "XFS-02",
+      "status": "pass",
+      "notes": ""
+    },
+    {
+      "id": "XFS-04",
+      "status": "fail",
+      "notes": "SAMPLE: Cheque scanner link is unauthenticated USB reachable from the upper cabinet (fictional)."
+    },
+    {
+      "id": "XFS-08",
+      "status": "pass",
+      "notes": ""
+    },
+    {
+      "id": "XFS-09",
+      "status": "pass",
+      "notes": ""
+    },
+    {
+      "id": "XFS-10",
+      "status": "pass",
+      "notes": ""
+    },
+    {
+      "id": "XFS-11",
+      "status": "pass",
+      "notes": ""
+    },
+    {
+      "id": "CRY-01",
+      "status": "pass",
+      "notes": ""
+    },
+    {
+      "id": "CRY-02",
+      "status": "pass",
+      "notes": ""
+    },
+    {
+      "id": "CRY-03",
+      "status": "pass",
+      "notes": ""
+    },
+    {
+      "id": "CRY-04",
+      "status": "pass",
+      "notes": ""
+    },
+    {
+      "id": "CRY-05",
+      "status": "fail",
+      "notes": "SAMPLE: Legacy key variants in use with no migration plan (fictional)."
+    },
+    {
+      "id": "CRY-06",
+      "status": "pass",
+      "notes": ""
+    },
+    {
+      "id": "CRY-07",
+      "status": "pass",
+      "notes": ""
+    },
+    {
+      "id": "CRY-08",
+      "status": "pass",
+      "notes": ""
+    },
+    {
+      "id": "CRY-09",
+      "status": "pass",
+      "notes": ""
+    },
+    {
+      "id": "CRY-10",
+      "status": "pass",
+      "notes": ""
+    },
+    {
+      "id": "CRY-11",
+      "status": "untested",
+      "notes": ""
+    },
+    {
+      "id": "CRY-12",
+      "status": "pass",
+      "notes": ""
+    },
+    {
+      "id": "NET-01",
+      "status": "pass",
+      "notes": ""
+    },
+    {
+      "id": "NET-02",
+      "status": "pass",
+      "notes": ""
+    },
+    {
+      "id": "NET-03",
+      "status": "pass",
+      "notes": ""
+    },
+    {
+      "id": "NET-04",
+      "status": "pass",
+      "notes": ""
+    },
+    {
+      "id": "NET-05",
+      "status": "pass",
+      "notes": ""
+    },
+    {
+      "id": "NET-06",
+      "status": "pass",
+      "notes": ""
+    },
+    {
+      "id": "NET-07",
+      "status": "pass",
+      "notes": ""
+    },
+    {
+      "id": "NET-08",
+      "status": "fail",
+      "notes": "SAMPLE: Vendor remote sessions are not recorded (fictional)."
+    },
+    {
+      "id": "NET-09",
+      "status": "na",
+      "notes": "SAMPLE: Fictional site has no cellular failover."
+    },
+    {
+      "id": "NET-10",
+      "status": "pass",
+      "notes": ""
+    },
+    {
+      "id": "NET-11",
+      "status": "pass",
+      "notes": ""
+    },
+    {
+      "id": "CDM-01",
+      "status": "pass",
+      "notes": ""
+    },
+    {
+      "id": "CDM-02",
+      "status": "pass",
+      "notes": ""
+    },
+    {
+      "id": "CDM-03",
+      "status": "pass",
+      "notes": ""
+    },
+    {
+      "id": "CDM-04",
+      "status": "pass",
+      "notes": ""
+    },
+    {
+      "id": "CDM-05",
+      "status": "pass",
+      "notes": ""
+    },
+    {
+      "id": "CDM-06",
+      "status": "pass",
+      "notes": ""
+    },
+    {
+      "id": "CDM-07",
+      "status": "pass",
+      "notes": ""
+    },
+    {
+      "id": "CDM-08",
+      "status": "pass",
+      "notes": ""
+    },
+    {
+      "id": "CDM-09",
+      "status": "fail",
+      "notes": "SAMPLE: Duplicate detection covers one branch only (fictional)."
+    },
+    {
+      "id": "CDM-10",
+      "status": "untested",
+      "notes": ""
+    },
+    {
+      "id": "CDM-11",
+      "status": "pass",
+      "notes": ""
+    },
+    {
+      "id": "CDM-12",
+      "status": "pass",
+      "notes": ""
+    },
+    {
+      "id": "CDM-13",
+      "status": "pass",
+      "notes": ""
+    },
+    {
+      "id": "CDM-14",
+      "status": "untested",
+      "notes": ""
+    },
+    {
+      "id": "MON-01",
+      "status": "pass",
+      "notes": ""
+    },
+    {
+      "id": "MON-02",
+      "status": "pass",
+      "notes": ""
+    },
+    {
+      "id": "MON-03",
+      "status": "pass",
+      "notes": ""
+    },
+    {
+      "id": "MON-04",
+      "status": "pass",
+      "notes": ""
+    },
+    {
+      "id": "MON-05",
+      "status": "pass",
+      "notes": ""
+    },
+    {
+      "id": "MON-06",
+      "status": "fail",
+      "notes": "SAMPLE: No rule for terminals going offline in groups (fictional)."
+    },
+    {
+      "id": "MON-07",
+      "status": "pass",
+      "notes": ""
+    },
+    {
+      "id": "MON-08",
+      "status": "pass",
+      "notes": ""
+    },
+    {
+      "id": "MON-09",
+      "status": "untested",
+      "notes": ""
+    },
+    {
+      "id": "MON-10",
+      "status": "pass",
+      "notes": ""
+    },
+    {
+      "id": "GOV-01",
+      "status": "pass",
+      "notes": ""
+    },
+    {
+      "id": "GOV-02",
+      "status": "pass",
+      "notes": ""
+    },
+    {
+      "id": "GOV-03",
+      "status": "pass",
+      "notes": ""
+    },
+    {
+      "id": "GOV-04",
+      "status": "pass",
+      "notes": ""
+    },
+    {
+      "id": "GOV-05",
+      "status": "pass",
+      "notes": ""
+    },
+    {
+      "id": "GOV-06",
+      "status": "pass",
+      "notes": ""
+    },
+    {
+      "id": "GOV-07",
+      "status": "pass",
+      "notes": ""
+    },
+    {
+      "id": "GOV-08",
+      "status": "pass",
+      "notes": ""
+    },
+    {
+      "id": "GOV-09",
+      "status": "untested",
+      "notes": ""
+    },
+    {
+      "id": "GOV-10",
+      "status": "pass",
+      "notes": ""
+    }
+  ]
+}

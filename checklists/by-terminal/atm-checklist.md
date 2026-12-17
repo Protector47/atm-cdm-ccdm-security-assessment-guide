@@ -1,0 +1,368 @@
+# ATM Assessment Checklist
+
+Generated from controls/controls.json by scripts/sync_checklists.py. Do not edit by hand.
+
+Controls in this view: 85
+
+Severity mix: Critical 10, High 52, Medium 19, Low 4
+
+## PHY: Physical and Hardware (14)
+
+- [ ] **PHY-01** [High] [ATM, CDM, CCDM] Fascia and enclosure integrity
+  - Objective: Confirm the fascia, top box and enclosure resist unauthorised opening or tampering and show evidence when tampered with.
+  - Evidence: Photos of each side of the terminal; Vendor build reference photos; Lock model and key group record
+  - Pass: No gaps, damage or foreign parts. Locks are high-security and unique to the estate or region.
+- [ ] **PHY-02** [High] [ATM, CDM, CCDM] Safe construction rating and condition
+  - Objective: Verify the safe or vault body and door match the certified rating the bank specified and are undamaged.
+  - Evidence: Safe plate photo; Procurement specification; Inspection notes
+  - Pass: Safe model and rating match the specification and there is no unrepaired damage.
+- [ ] **PHY-03** [High] [ATM, CDM, CCDM] Safe and terminal anchoring
+  - Objective: Confirm the safe and terminal are anchored to the floor or wall so they cannot be removed or relocated.
+  - Evidence: Anchor point photos; Installation standard; Install record
+  - Pass: Anchoring matches the bank standard and anchors are not reachable by the public.
+- [ ] **PHY-04** [High] [ATM, CDM, CCDM] Seismic, heat, tilt and door sensors
+  - Objective: Verify physical attack sensors are installed, enabled, and reach the alarm path.
+  - Evidence: Sensor inventory; Alarm test log with timestamps; Sensitivity configuration export
+  - Pass: Every installed sensor raises an alert that reaches the monitoring centre within the agreed time.
+- [ ] **PHY-05** [High] [ATM, CDM, CCDM] Upper cabinet and safe boundary
+  - Objective: Check that the upper cabinet (PC and peripherals) is separated from the safe interior and that dispensing, deposit and cash-path electronics cannot be driven by anyone with only upper cabinet access.
+  - Evidence: Architecture diagram; Inspection notes; Key group matrix
+  - Pass: Upper cabinet access alone does not provide access to cash or an unauthenticated control path to the cash devices.
+- [ ] **PHY-06** [High] [ATM, CDM, CCDM] Key and lock governance
+  - Objective: Verify mechanical keys for the upper cabinet, safe and ancillary doors are controlled, logged and unique.
+  - Evidence: Key register; Re-keying records; Interview notes with custodians
+  - Pass: Key custody is recorded end to end and lost keys trigger re-keying.
+- [ ] **PHY-07** [High] [ATM, CDM, CCDM] Safe combination and electronic lock code governance
+  - Objective: Verify safe lock codes are under dual control, changed on schedule and on staff change, and not stored in the clear.
+  - Evidence: Code change log; Dual control procedure; Interview notes
+  - Pass: Codes are split between at least two custodians, changed on schedule and on staff exit, and never recorded in plain text.
+- [ ] **PHY-08** [Medium] [ATM, CDM, CCDM] CCTV coverage and privacy shielding
+  - Objective: Verify camera coverage supports investigations without recording PIN entry, and that the keypad is shielded from shoulder surfing.
+  - Evidence: Sample frames with redaction; Retention policy; Privacy shield photos
+  - Pass: Cameras cover the user area and the servicing area, PIN entry is not recorded legibly, and footage retention meets policy.
+- [ ] **PHY-09** [High] [ATM, CDM, CCDM] Card reader anti-skimming and anti-shimming protection
+  - Objective: Verify the card reader area has the vendor anti-skimming protection and fraud device detection in place and enabled.
+  - Evidence: Reader bezel photos; Feature enablement screenshot; Field inspection checklist
+  - Pass: Anti-skimming protection is fitted and enabled, and a documented routine inspects the card area.
+- [ ] **PHY-10** [Medium] [ATM, CDM, CCDM] Card reader shutter and jitter feature configuration
+  - Objective: Verify shutter and jitter or equivalent card path features are enabled where the model supports them.
+  - Evidence: Reader model and capability sheet; Configuration export; Observation notes
+  - Pass: Features that the model supports are enabled and locked.
+- [ ] **PHY-11** [High] [ATM, CDM, CCDM] EPP tamper seals and inspection
+  - Objective: Verify the encrypting PIN pad carries intact tamper-evident seals and that inspection records exist.
+  - Evidence: EPP photos; Serial number comparison; Inspection records
+  - Pass: Seals are intact, serials match the inventory and inspection records are current.
+- [ ] **PHY-12** [High] [ATM, CDM, CCDM] Exposed USB, Ethernet and serial ports
+  - Objective: Verify no unused data port inside the upper cabinet can be reached without opening the secured enclosure, and that internal ports are disabled or blocked.
+  - Evidence: Port inventory; Photos of blocked ports; BIOS and OS configuration export
+  - Pass: Unused ports are physically blocked or disabled, and no external port exposes the terminal network.
+- [ ] **PHY-13** [Medium] [ATM, CDM, CCDM] Cable and conduit protection
+  - Objective: Verify network, power and sensor cabling is protected from interception or interference.
+  - Evidence: Cable run photos; Install drawings; Comms cabinet lock record
+  - Pass: Cabling is not exposed to the public side and comms cabinets are locked.
+- [ ] **PHY-14** [Medium] [ATM, CDM, CCDM] Anti-attack protections for cash and site
+  - Objective: Verify the site and terminal include protections appropriate to the location risk, such as gas or explosive attack detection, cash staining where deployed, lighting and anti-ram measures.
+  - Evidence: Site risk assessment; Protection inventory; Site photos
+  - Pass: Installed protections match the risk rating of the site and are working.
+
+## LOG: OS, Kiosk and Logical (17)
+
+- [ ] **LOG-01** [High] [ATM, CDM, CCDM] BIOS or UEFI administrator password and lockdown
+  - Objective: Verify firmware settings are locked behind a unique administrator password and cannot be altered at the terminal.
+  - Evidence: Firmware settings export or screenshots; Password governance record
+  - Pass: A non-default, access-controlled firmware password is set and firmware settings are protected.
+- [ ] **LOG-02** [High] [ATM, CDM, CCDM] Secure Boot
+  - Objective: Verify Secure Boot is enabled with trusted keys so only signed boot components run.
+  - Evidence: System information export; Key database listing
+  - Pass: Secure Boot is on, keys are the expected ones and settings are locked.
+- [ ] **LOG-03** [High] [ATM, CDM, CCDM] Boot order lockdown
+  - Objective: Verify the terminal can only boot from the internal system drive.
+  - Evidence: Firmware boot settings export
+  - Pass: Only the internal drive is a boot target and options are locked.
+- [ ] **LOG-04** [High] [ATM, CDM, CCDM] Full-disk encryption with hardware key protection
+  - Objective: Verify the system drive is encrypted so offline access to the disk does not expose configuration, credentials or logs.
+  - Evidence: Encryption status output; Recovery key custody record
+  - Pass: All volumes with sensitive data are encrypted with hardware-protected keys and recovery keys are controlled.
+- [ ] **LOG-05** [Critical] [ATM, CDM, CCDM] Supported operating system and lifecycle
+  - Objective: Verify the operating system is under vendor support, or a funded and approved compensating plan exists.
+  - Evidence: OS inventory; Vendor lifecycle statement; Risk exception record
+  - Pass: All terminals run a supported OS, or have a time-bound risk-accepted migration plan with compensating controls.
+- [ ] **LOG-06** [High] [ATM, CDM, CCDM] Patch management and testing
+  - Objective: Verify security patches reach terminals within the agreed timelines after testing.
+  - Evidence: Patch compliance report; Change tickets; Rollout plan
+  - Pass: Terminals are within the agreed patch window and the process includes testing and rollback.
+- [ ] **LOG-07** [High] [ATM, CDM, CCDM] Kiosk shell lockdown
+  - Objective: Verify the terminal boots into the ATM application only and users cannot reach the desktop or other shell features.
+  - Evidence: Policy export; Shell configuration; Crash-recovery test notes
+  - Pass: Only the ATM application runs under the kiosk account, and restarting never leaves a desktop exposed.
+- [ ] **LOG-08** [High] [ATM, CDM, CCDM] Kiosk escape path verification: keyboard and touchscreen
+  - Objective: Verify, in a lab or an authorised window, that known categories of input-based escape paths are blocked.
+  - Evidence: Escape test list with results; Image version; Screen recordings from the lab terminal
+  - Pass: Every item on the escape test list is blocked on the production image.
+- [ ] **LOG-09** [High] [ATM, CDM, CCDM] Kiosk escape path verification: dialogs, links and accessibility
+  - Objective: Verify file, print, help and link dialogs and accessibility tools cannot be used to reach the OS from the application.
+  - Evidence: Application feature review; Accessibility configuration; Lab test results
+  - Pass: Dialog and accessibility features do not provide a path to the OS shell or file system.
+- [ ] **LOG-10** [High] [ATM, CDM, CCDM] Application allowlisting
+  - Objective: Verify only approved executables, scripts and drivers can run on the terminal.
+  - Evidence: Policy export; Rule listing; Release procedure
+  - Pass: Enforcement mode is on and rules do not allow user-writable locations.
+- [ ] **LOG-11** [Medium] [ATM, CDM, CCDM] File integrity monitoring
+  - Objective: Verify changes to application, XFS and configuration files are detected and alerted.
+  - Evidence: FIM scope listing; Alert samples; Baseline update procedure
+  - Pass: FIM covers critical paths, alerts reach the SOC and baselines are controlled.
+- [ ] **LOG-12** [High] [ATM, CDM, CCDM] Least privilege accounts and services
+  - Objective: Verify the application and services run under least-privilege accounts and that interactive accounts are limited.
+  - Evidence: Account listing; Service account mapping; Group membership export
+  - Pass: Service accounts are least-privilege, kiosk accounts have no admin rights, and admin access is named and logged.
+- [ ] **LOG-13** [High] [ATM, CDM, CCDM] Local administrator credential uniqueness
+  - Objective: Verify local administrator passwords are unique per terminal and rotated, for example with LAPS or a vault.
+  - Evidence: LAPS or vault configuration; Rotation logs; Access logs
+  - Pass: Each terminal has a unique, rotated administrator credential, retrieved only through a logged process.
+- [ ] **LOG-14** [High] [ATM, CDM, CCDM] Auto-logon credential protection
+  - Objective: Verify auto-logon credentials, if used for the kiosk account, are stored securely and carry minimal rights.
+  - Evidence: Auto-logon configuration review; Account rights listing
+  - Pass: Auto-logon uses a unique low-privilege account and the secret is not exposed in plain text to non-admin users.
+- [ ] **LOG-15** [High] [ATM, CDM, CCDM] USB and DMA port restrictions
+  - Objective: Verify removable storage and DMA-capable interfaces are restricted by policy and firmware.
+  - Evidence: Device control policy; Firmware settings; Sample event logs
+  - Pass: Unauthorised device classes are blocked and attempts are logged.
+- [ ] **LOG-16** [Medium] [ATM, CDM, CCDM] Unnecessary services and host firewall
+  - Objective: Verify unused services, remote desktop, file sharing and wireless are disabled and a host firewall enforces a minimum set of flows.
+  - Evidence: Port and service listing; Firewall export; Radio settings
+  - Pass: Only baseline services and flows are present, and radios are off.
+- [ ] **LOG-17** [Medium] [ATM, CDM, CCDM] Endpoint protection compatible with the terminal
+  - Objective: Verify there is endpoint protection appropriate for kiosk systems and that it is managed and monitored.
+  - Evidence: Agent inventory; Console report; Compatibility test record
+  - Pass: Protection is deployed on all terminals and reporting health is monitored.
+
+## XFS: XFS, Middleware and Peripherals (11)
+
+- [ ] **XFS-01** [High] [ATM, CDM, CCDM] XFS service provider integrity
+  - Objective: Verify XFS service providers and the XFS manager are vendor-signed, from approved versions and protected from replacement.
+  - Evidence: Hash and signature report; Permissions listing; Vendor release notes
+  - Pass: Binaries are signed, match approved versions and are protected from modification.
+- [ ] **XFS-02** [High] [ATM, CDM, CCDM] XFS configuration protection
+  - Objective: Verify XFS logical service configuration (registry or files) is protected against unauthorised change.
+  - Evidence: Permissions export; Baseline comparison; Event samples
+  - Pass: Only administrators can change configuration and the mappings match baseline.
+- [ ] **XFS-03** [Critical] [ATM] Authenticated link between host PC and dispenser
+  - Objective: Verify the dispenser only executes sensitive commands from a host PC that has been authenticated to it, so that swapping the PC or attaching a rogue controller does not produce cash.
+  - Evidence: Vendor feature documentation; Configuration export; Lab acceptance result
+  - Pass: The dispenser requires an authenticated host and refuses an unpaired controller.
+- [ ] **XFS-04** [High] [ATM, CDM, CCDM] Authenticated links for other peripherals
+  - Objective: Verify other peripherals (card reader, EPP, cheque or note acceptor, printers) are connected through authenticated or physically protected paths and that unauthenticated serial or USB links sit inside protected enclosures.
+  - Evidence: Peripheral link inventory; Vendor documentation; Photos
+  - Pass: Each link is either authenticated or physically protected with documented risk acceptance.
+- [ ] **XFS-05** [Critical] [ATM] Dispenser logical command controls
+  - Objective: Verify dispense commands are only possible as part of a host-authorised transaction and that limits are enforced at the host.
+  - Evidence: Design documentation; Host limit configuration; Maintenance mode procedure
+  - Pass: No dispense path exists without host authorisation, and test functions require strong authentication and are logged.
+- [ ] **XFS-06** [High] [ATM] Cassette and denomination configuration governance
+  - Objective: Verify changes to cassette contents, denominations and counters require authorised users and generate audit events.
+  - Evidence: Role matrix; Audit log sample; Replenishment reconciliation
+  - Pass: Changes are role-restricted, logged and reconcile to replenishment records.
+- [ ] **XFS-07** [Medium] [ATM] Counterfeit detection and reject or retract accounting
+  - Objective: Verify rejected, retracted and purged notes are accounted for and that counterfeit detection settings match the bank standard.
+  - Evidence: Bin reconciliation records; Validation configuration; Alert samples
+  - Pass: Reject and retract amounts reconcile and the validation settings meet the standard.
+- [ ] **XFS-08** [Medium] [ATM, CDM, CCDM] Receipt and journal printing data minimisation
+  - Objective: Verify receipts and printed journals mask PAN and exclude sensitive authentication data.
+  - Evidence: Sample receipts (masked); Template review
+  - Pass: At most the first six and last four digits (or fewer) of PAN appear and no sensitive authentication data prints.
+- [ ] **XFS-09** [High] [ATM, CDM, CCDM] Peripheral firmware signing and update controls
+  - Objective: Verify peripheral firmware updates are signed by the vendor, distributed through a controlled channel and logged.
+  - Evidence: Firmware inventory; Update procedure; Change tickets
+  - Pass: Only signed, approved firmware can be loaded and versions are tracked.
+- [ ] **XFS-10** [High] [ATM, CDM, CCDM] XFS trace and diagnostic log content
+  - Objective: Verify XFS traces and device diagnostic logs do not contain sensitive data and are not left at high verbosity.
+  - Evidence: Trace configuration; Redacted search results; Retention setting
+  - Pass: No sensitive data appears in traces and verbose tracing is off in production.
+- [ ] **XFS-11** [Low] [ATM, CDM, CCDM] Unused device and service provider removal
+  - Objective: Verify service providers and drivers for devices not fitted to the terminal are removed.
+  - Evidence: Installed provider list; Model device list
+  - Pass: Only needed providers and tools are installed.
+
+## CRY: Cryptography, EPP and PIN Security (12)
+
+- [ ] **CRY-01** [Critical] [ATM, CDM, CCDM] PCI PTS approved EPP
+  - Objective: Verify the EPP model and firmware are listed as approved by PCI SSC and the approval is current for the planned service life.
+  - Evidence: Approval listing reference; Device identifiers; Expiry analysis
+  - Pass: The EPP is currently approved and runs approved firmware in an approved mode.
+- [ ] **CRY-02** [High] [ATM, CDM, CCDM] EPP configuration and open protocols
+  - Objective: Verify the EPP is configured with unneeded functions disabled and only approved PIN and key management functions.
+  - Evidence: Configuration export; Vendor security policy document
+  - Pass: Only approved functions are enabled and configuration is authenticated.
+- [ ] **CRY-03** [High] [ATM, CDM, CCDM] Key hierarchy and lifecycle documentation
+  - Objective: Verify a documented hierarchy of terminal master keys, PIN keys and MAC keys exists with generation, distribution, storage, rotation and destruction controls.
+  - Evidence: Key management policy; Key inventory; Rotation records
+  - Pass: All keys are documented, unique per terminal and rotated as the policy requires.
+- [ ] **CRY-04** [Critical] [ATM, CDM, CCDM] Key loading method
+  - Objective: Verify keys enter the terminal by Remote Key Loading using asymmetric techniques, or by dual-control, split-knowledge manual loading.
+  - Evidence: Procedure documents; Key ceremony logs; RKL host configuration
+  - Pass: No clear key is handled by a single person and RKL trust anchors are controlled.
+- [ ] **CRY-05** [High] [ATM, CDM, CCDM] Key block usage
+  - Objective: Verify keys are bound with their usage attributes by an approved key block format such as TR-31, rather than variants alone.
+  - Evidence: Format documentation; HSM and EPP configuration; Exception register
+  - Pass: Key blocks with enforced usage attributes are used, or legacy exceptions have a dated migration plan.
+- [ ] **CRY-06** [Medium] [ATM, CDM, CCDM] Key check value handling
+  - Objective: Verify key check values are used to confirm keys without exposing key material and that they are handled to the required length.
+  - Evidence: Ceremony logs with KCVs; Standard document
+  - Pass: KCVs are used for verification and stored separately from components.
+- [ ] **CRY-07** [High] [ATM, CDM, CCDM] PIN block format
+  - Objective: Verify PIN blocks use an approved ISO 9564 format and that unsafe formats are not accepted anywhere in the path.
+  - Evidence: EPP and HSM configuration; Switch configuration
+  - Pass: Approved format is used end to end and the host rejects others.
+- [ ] **CRY-08** [Critical] [ATM, CDM, CCDM] No clear-text PIN outside the EPP
+  - Objective: Verify the PC, application, logs and network never see a clear-text PIN.
+  - Evidence: Architecture review; Lab search results; Accessibility design note
+  - Pass: No clear-text PIN exists outside the EPP at any point.
+- [ ] **CRY-09** [Critical] [ATM, CDM, CCDM] No sensitive authentication data after authorisation
+  - Objective: Verify full track data, card verification codes and similar data are not retained after authorisation, on disk, in swap or in memory dumps.
+  - Evidence: Lab search results; Application data retention document; Dump settings
+  - Pass: No sensitive authentication data is retained after authorisation.
+- [ ] **CRY-10** [High] [ATM, CDM, CCDM] TLS and PKI certificate management
+  - Objective: Verify terminal and server certificates are issued by a controlled CA, validated properly and renewed before expiry.
+  - Evidence: Certificate inventory; TLS configuration; Renewal runbook
+  - Pass: Certificates are from the bank PKI, validated and renewed on time, and private keys are protected.
+- [ ] **CRY-11** [High] [ATM, CDM, CCDM] Key compromise response and custodian governance
+  - Objective: Verify key custodians are vetted and trained and that a procedure exists for suspected key compromise, including EPP replacement and key rotation.
+  - Evidence: Custodian register; Procedure; Tabletop record
+  - Pass: Custodians are controlled and the compromise procedure is tested.
+- [ ] **CRY-12** [High] [ATM, CDM, CCDM] EPP tamper response and mode
+  - Objective: Verify the EPP erases keys when tamper is detected and the operating mode reflects its secure state.
+  - Evidence: Vendor documentation; Mode report; Procedure
+  - Pass: Tamper events erase keys and trigger replacement and key renewal.
+
+## NET: Network and Host Communications (11)
+
+- [ ] **NET-01** [High] [ATM, CDM, CCDM] Dedicated terminal network segmentation
+  - Objective: Verify terminals are in a dedicated segment isolated from user, server and guest networks.
+  - Evidence: Network diagram; Switch configuration export
+  - Pass: Terminals sit in dedicated segments and inter-segment traffic is controlled.
+- [ ] **NET-02** [High] [ATM, CDM, CCDM] Firewall rules default deny
+  - Objective: Verify only required flows between terminals and bank services are allowed.
+  - Evidence: Rule base export; Flow register
+  - Pass: Default deny is in force and all flows are documented and reviewed.
+- [ ] **NET-03** [High] [ATM, CDM, CCDM] Network access control at the edge
+  - Objective: Verify switch ports or network entry points authenticate the terminal or restrict it by port security.
+  - Evidence: Switch port configuration; NAC policy; Alert sample
+  - Pass: Terminal ports authenticate or restrict devices and unused ports are disabled.
+- [ ] **NET-04** [High] [ATM, CDM, CCDM] Site to host tunnel protection
+  - Objective: Verify traffic between terminal sites and the bank is protected by an encrypted tunnel such as IPsec or MACsec at the appropriate layer.
+  - Evidence: Tunnel configuration; Crypto policy; Failure behaviour notes
+  - Pass: Strong encryption and authentication protect all terminal traffic with no clear-text fallback.
+- [ ] **NET-05** [Critical] [ATM, CDM, CCDM] Host protocol protection with mutual authentication
+  - Objective: Verify NDC, DDC or ISO 8583 messages travel over TLS 1.2 or 1.3 with mutual authentication.
+  - Evidence: TLS configuration export; Cipher policy; Certificate requirement
+  - Pass: TLS 1.2 or higher with strong ciphers and mutual authentication is enforced.
+- [ ] **NET-06** [Critical] [ATM, CDM, CCDM] Message integrity and replay protection
+  - Objective: Verify host messages are protected by MAC or equivalent so tampered or replayed approvals are rejected by the terminal.
+  - Evidence: Protocol specification; Terminal behaviour record from lab
+  - Pass: Messages carry integrity protection and the terminal rejects tampered or replayed responses.
+- [ ] **NET-07** [High] [ATM, CDM, CCDM] Management, patch and EJ server isolation
+  - Objective: Verify servers that manage terminals (management, software distribution, EJ collection) are in protected zones, hardened and monitored.
+  - Evidence: Architecture diagram; Server hardening report; Access list
+  - Pass: Management servers are isolated, hardened and monitored.
+- [ ] **NET-08** [High] [ATM, CDM, CCDM] Remote support controls
+  - Objective: Verify vendor and internal remote support uses approved channels, strong authentication, approval per session and recording.
+  - Evidence: Architecture; Access policy; Session log samples
+  - Pass: Remote access is approved per session, authenticated with MFA and recorded.
+- [ ] **NET-09** [Medium] [ATM, CDM, CCDM] Cellular and failover link security
+  - Objective: Verify cellular and backup links use private APNs or tunnels and the SIM and router are protected.
+  - Evidence: APN configuration; SIM policy; Router configuration
+  - Pass: Failover links meet the same security level as the primary link.
+- [ ] **NET-10** [High] [ATM, CDM, CCDM] Rogue device and wireless protection
+  - Objective: Verify controls exist to detect or prevent unauthorised devices, wireless links and network spoofing near terminals.
+  - Evidence: Switch security configuration; Scan reports
+  - Pass: Rogue devices and spoofing attempts are prevented or detected and handled.
+- [ ] **NET-11** [Medium] [ATM, CDM, CCDM] Egress and name resolution control
+  - Objective: Verify terminals can only resolve and connect to approved destinations.
+  - Evidence: DNS configuration; Firewall egress logs
+  - Pass: Terminals reach only approved destinations and denied attempts are logged.
+
+## MON: Logging, Monitoring and Incident Response (10)
+
+- [ ] **MON-01** [High] [ATM, CDM, CCDM] Electronic journal integrity
+  - Objective: Verify the electronic journal is tamper-evident, access-controlled and complete.
+  - Evidence: EJ design; Access listing; Lab results
+  - Pass: EJ entries are complete, ordered, protected and gaps are detected.
+- [ ] **MON-02** [Critical] [ATM, CDM, CCDM] PAN masking in EJ and logs
+  - Objective: Verify EJ and all logs mask PAN and exclude PIN and sensitive authentication data.
+  - Evidence: Redacted samples; Masking design
+  - Pass: No unmasked PAN or sensitive authentication data is written.
+- [ ] **MON-03** [High] [ATM, CDM, CCDM] Security telemetry to the SIEM
+  - Objective: Verify operating system, Sysmon or equivalent, FIM and device control events reach the SIEM with the required fields.
+  - Evidence: Log source inventory; Sample events; Silent device report
+  - Pass: Required event categories arrive reliably and silent terminals are flagged.
+- [ ] **MON-04** [Medium] [ATM, CDM, CCDM] XFS and application events
+  - Objective: Verify device errors, XFS events and application security events are forwarded and parsed.
+  - Evidence: Event mapping; Sample events
+  - Pass: Key application and XFS events are available to the SOC.
+- [ ] **MON-05** [High] [ATM, CDM, CCDM] Physical tamper alerts to the SOC
+  - Objective: Verify door open, seismic, heat, tilt and cabinet open events are sent to the SOC with a defined response.
+  - Evidence: Alert flow diagram; Test timeline; Response SLA
+  - Pass: Tamper events are received and handled within the SLA.
+- [ ] **MON-06** [High] [ATM, CDM, CCDM] Anomaly monitoring of dispense and deposit patterns
+  - Objective: Verify monitoring detects abnormal cash movements across a terminal or the fleet.
+  - Evidence: Use case list; Alert metrics; Investigation records
+  - Pass: Documented rules produce reviewed alerts with owners.
+- [ ] **MON-07** [Medium] [ATM, CDM, CCDM] Maintenance, reboot and device change alerts
+  - Objective: Verify off-hours maintenance, unexpected reboots, and new device attachments raise alerts correlated with work orders.
+  - Evidence: Rule documentation; Alert samples; Work orders
+  - Pass: Unplanned maintenance and device changes are flagged and reviewed.
+- [ ] **MON-08** [High] [ATM, CDM, CCDM] Terminal compromise incident response
+  - Objective: Verify a documented plan covers suspected terminal compromise, including containment and customer communication.
+  - Evidence: Playbook; Exercise record
+  - Pass: A tested playbook exists and the roles are staffed.
+- [ ] **MON-09** [Medium] [ATM, CDM, CCDM] Forensic evidence preservation
+  - Objective: Verify evidence is preserved in a defensible manner after an incident.
+  - Evidence: Procedure; Training records; Tooling inventory
+  - Pass: Evidence handling is documented and staff are trained.
+- [ ] **MON-10** [Low] [ATM, CDM, CCDM] Time synchronisation and log retention
+  - Objective: Verify terminals and servers use a trusted time source and logs are retained for the required period.
+  - Evidence: Time configuration; Retention policy
+  - Pass: Time is synchronised and retention meets the policy.
+
+## GOV: Governance, Vendor and CIT Operations (10)
+
+- [ ] **GOV-01** [High] [ATM, CDM, CCDM] Asset inventory and configuration baseline
+  - Objective: Verify an accurate inventory exists for every terminal with hardware, firmware, OS image and configuration baselines.
+  - Evidence: Inventory; Baseline documents; Drift report
+  - Pass: Inventory matches reality and drift is reported.
+- [ ] **GOV-02** [High] [ATM, CDM, CCDM] Gold image and fleet change control
+  - Objective: Verify software and image changes are tested, approved, staged and reversible.
+  - Evidence: Change records; Release tests; Rollback plan
+  - Pass: Changes follow control and can be rolled back.
+- [ ] **GOV-03** [High] [ATM, CDM, CCDM] Cash-in-transit and servicing procedures
+  - Objective: Verify procedures protect cash handling, with dual custody, identity verification and tamper checks at each visit.
+  - Evidence: Procedures; Visit records; Interview notes
+  - Pass: Procedures are followed and records are complete.
+- [ ] **GOV-04** [High] [ATM, CDM, CCDM] Vendor maintenance access
+  - Objective: Verify vendor engineers are authenticated, access is tied to tickets, and their activity is logged.
+  - Evidence: Access records; Tickets; Tool inventory
+  - Pass: Vendor access is ticketed, authenticated and logged.
+- [ ] **GOV-05** [Medium] [ATM, CDM, CCDM] Vendor security assurance and patch commitments
+  - Objective: Verify contracts and reviews require timely security fixes, disclosure and assurance.
+  - Evidence: Contract clauses; Patch timeline; Assurance reports
+  - Pass: Contract terms and performance support the bank's patch policy.
+- [ ] **GOV-06** [Medium] [ATM, CDM, CCDM] Decommissioning and media sanitisation
+  - Objective: Verify retired terminals have disks, keys and certificates removed or destroyed with evidence.
+  - Evidence: Procedure; Records; Disposal certificates
+  - Pass: Retired terminals leave no data or credentials.
+- [ ] **GOV-07** [Medium] [ATM, CDM, CCDM] Exception register for legacy terminals
+  - Objective: Verify risk exceptions for legacy models are documented, time-bound, approved and paired with compensating controls.
+  - Evidence: Register; Approvals; Progress reports
+  - Pass: Exceptions are approved, dated and have compensating controls.
+- [ ] **GOV-08** [Medium] [ATM, CDM, CCDM] Assessment programme and lab terminal
+  - Objective: Verify a regular assessment programme exists, including a lab terminal that matches production images for safe testing.
+  - Evidence: Assessment plan; Lab build record; Finding tracker
+  - Pass: Assessments occur on schedule and findings are closed.
+- [ ] **GOV-09** [Low] [ATM, CDM, CCDM] Staff awareness and screening
+  - Objective: Verify staff with terminal access are screened and trained on ATM-specific threats.
+  - Evidence: Training records; Screening policy
+  - Pass: Relevant staff are screened and trained.
+- [ ] **GOV-10** [Low] [ATM, CDM, CCDM] Regulatory and standards mapping
+  - Objective: Verify the bank maintains a current mapping between its controls and regulator, card scheme and industry requirements.
+  - Evidence: Mapping document; Sample evidence
+  - Pass: The mapping is current and its evidence is available.
